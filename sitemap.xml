@@ -7,6 +7,24 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://whitemission90-ui.github.io/Moneycalc/guide-salary.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://whitemission90-ui.github.io/Moneycalc/guide-freelancer.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://whitemission90-ui.github.io/Moneycalc/guide-us-stock.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://whitemission90-ui.github.io/Moneycalc/privacy.html</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>yearly</changefreq>
