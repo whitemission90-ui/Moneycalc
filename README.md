@@ -32,7 +32,7 @@
 ```sh
 pip install quickjs          # 최초 1회
 python3 tests/run-tests.py   # 계산 코어 단위 테스트 (20개)
-python3 tests/render-check.py  # 화면 렌더링 스모크 테스트 (24개) — 음수 보증금·전세보증금 상한·두 기준 표기
+python3 tests/render-check.py  # 화면 렌더링 스모크 테스트 (25개) — 음수 보증금·전세보증금 상한·두 기준 표기
 ```
 
 ## 배포

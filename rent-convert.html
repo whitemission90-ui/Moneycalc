@@ -956,7 +956,7 @@ var RentCore = (function () {
         "이 됩니다.</p>";
       if (adj.capRentFloored || adj.realRentFloored || adj.capMonthlyAfter === 0 || adj.realMonthlyAfter === 0) {
         an += '<p class="note warn"><b>월세가 0원이 되는 구간입니다.</b> ' +
-          ((adj.capRentFloored && adj.realRentFloored) ? "두 기준 모두" : "한 기준은") +
+          ((adj.capMonthlyAfter === 0 && adj.realMonthlyAfter === 0) ? "두 기준 모두" : "한 기준은") +
           " 월세가 0원까지 상쇄되어 더 내려갈 수 없습니다. 보증금을 더 올리는 것은 월세 없는 전세와 같아지므로, 그 이상은 전세 조건과 직접 비교하세요.</p>";
       } else if (adj.appliedDelta > 0) {
         an += '<p class="note">법정 상한 기준으로 1년이면 ' + manwon(-adj.capRentChange * 12) +
