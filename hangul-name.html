@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korean Name Generator — English to Hangul Name Card (Free, 1080×1350)</title>
+<meta name="description" content="Type your English name and get it in Korean (Hangul) instantly — syllable by syllable, with pronunciation and a K-culture name card you can download free as a 1080×1350 PNG. Four themes: Neon Seoul, Hanok Cream, Cherry Blossom, Minhwa Black.">
+<meta name="keywords" content="korean name generator, english to korean name, hangul name, my name in korean, korean name card, hangul wallpaper, kpop name, korean name meaning, hangul transliteration">
+<meta name="author" content="Moneycalc Studio">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://whitemission90-ui.github.io/Moneycalc/hangul-name.html">
+<meta name="theme-color" content="#0a0b1a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Moneycalc Studio">
+<meta property="og:title" content="Your name in Korean — free Hangul name card (1080×1350 PNG)">
+<meta property="og:description" content="English → Hangul in one tap. See every syllable (initial · vowel · final), hear how it reads, and download a K-culture name card for your wallpaper or lock screen. Free, no sign-up.">
+<meta property="og:url" content="https://whitemission90-ui.github.io/Moneycalc/hangul-name.html">
+<meta property="og:image" content="https://whitemission90-ui.github.io/Moneycalc/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Your name in Korean — free Hangul name card">
+<meta name="twitter:description" content="English → Hangul instantly, then download a 1080×1350 name card (Neon Seoul, Hanok Cream, Cherry Blossom, Minhwa Black).">
+<meta name="twitter:image" content="https://whitemission90-ui.github.io/Moneycalc/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23120b2b'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23ff4fa3' font-family='sans-serif'%3E한%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Korean Name & Hangul Card Maker",
+      "url": "https://whitemission90-ui.github.io/Moneycalc/hangul-name.html",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "All",
+      "inLanguage": "en",
+      "browserRequirements": "Any modern browser with HTML5 canvas",
+      "description": "Converts an English name or nickname into a natural Korean (Hangul) name, shows each syllable's initial, vowel and final consonant with romanized pronunciation and a K-culture meaning, and generates a downloadable 1080×1350 PNG name card in four themes.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "English to Hangul name transliteration",
+        "Syllable by syllable breakdown (초성 · 중성 · 종성)",
+        "Revised Romanization pronunciation",
+        "1080x1350 PNG name card download",
+        "Four themes: Neon Seoul, Hanok Cream, Cherry Blossom, Minhwa Black"
+      ],
+      "publisher": { "@type": "Organization", "name": "Moneycalc Studio" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do you turn an English name into Korean?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Korean spells foreign names by sound, not by meaning. Each sound is mapped onto a Hangul syllable block made of an initial consonant (초성), a vowel (중성) and an optional final consonant (종성). Extra 'ㅡ' vowels get inserted where English has consonant clusters Korean cannot pronounce, so 'Chris' becomes 크리스 (keu-ri-seu)." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this site send my name anywhere?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The transliteration and the card image are generated inside your browser with JavaScript and the HTML canvas. There is no server, no account and no upload." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use the name card as my wallpaper or print it?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The PNG is 1080×1350 pixels (4:5), which fits phone lock screens, Instagram posts and printing. Use it for yourself, for a gift, or for a fan project. Please do not resell the image itself." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my name get extra letters like ㅡ?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Korean syllables cannot end in most consonant clusters. When an English word ends in sounds like k, p, t, s or b, Korean adds a small 'ㅡ' vowel so the consonant can be pronounced: Mark → 마크, James → 제임스." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my Korean name an official name?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The Hangul spelling follows Korea's official foreign-word spelling rules (외래어 표기법) and standard name dictionaries, so it is what Koreans would write and say. It is not a legal Korean name — a legal name requires family registration (가족관계등록)." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --bg:#f6f4fb; --card:#ffffff; --ink:#12142a; --ink2:#3a3f5c; --muted:#6a6f8e;
+    --line:#e7e5f1; --brand:#7a3cff; --brand-2:#ff3ea5; --cyan:#22d3ee;
+    --radius:22px; --shadow:0 1px 2px rgba(18,20,42,.04), 0 16px 40px rgba(18,20,42,.09);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); line-height:1.65; font-size:16px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Inter","Helvetica Neue",Arial,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    letter-spacing:-0.005em;
+  }
+  a{color:var(--brand); text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 18px}
+  .skip{position:absolute; left:-9999px}
+  .skip:focus{left:12px; top:12px; background:#fff; padding:8px 12px; border-radius:8px; z-index:99}
+
+  /* header */
+  .topbar{position:sticky; top:0; z-index:40; background:rgba(10,11,26,.86); backdrop-filter:blur(12px); border-bottom:1px solid rgba(255,255,255,.08)}
+  .topbar .wrap{display:flex; align-items:center; justify-content:space-between; height:58px}
+  .brand{display:flex; align-items:center; gap:10px; color:#fff; font-weight:800; letter-spacing:-.01em}
+  .brand .mark{width:28px; height:28px; border-radius:9px; background:linear-gradient(135deg,#ff3ea5,#7a3cff 55%,#22d3ee); display:grid; place-items:center; color:#fff; font-size:14px; font-weight:900}
+  .brand small{display:block; font-size:10.5px; font-weight:600; color:#a9aecf; letter-spacing:.14em; text-transform:uppercase}
+  .topbar nav{display:flex; gap:16px; font-size:13.5px; font-weight:650}
+  .topbar nav a{color:#c9cbe6}
+  .topbar nav a:hover{color:#fff; text-decoration:none}
+
+  /* hero */
+  .hero{
+    position:relative; overflow:hidden; color:#fff; padding:56px 0 132px;
+    background:
+      radial-gradient(700px 300px at 12% 0%, rgba(255,62,165,.42), transparent 62%),
+      radial-gradient(700px 320px at 88% 8%, rgba(34,211,238,.30), transparent 62%),
+      linear-gradient(170deg,#0a0b1a 0%,#120b2b 55%,#1a0b3a 100%);
+  }
+  .hero::after{content:""; position:absolute; inset:0; pointer-events:none; opacity:.35;
+    background-image:linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size:46px 46px; mask-image:linear-gradient(180deg,#000,transparent 78%)}
+  .hero .wrap{position:relative; z-index:1}
+  .eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:#ffd1e8; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); padding:6px 12px; border-radius:999px}
+  .hero h1{font-size:clamp(30px,5.6vw,52px); line-height:1.14; letter-spacing:-.035em; margin:18px 0 14px; font-weight:850}
+  .hero h1 .grad{background:linear-gradient(92deg,#ff8fc6,#c9a2ff 45%,#7ce9ff); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .hero p.lead{margin:0; max-width:620px; color:#cfd2ea; font-size:16.5px}
+  .hero ul{list-style:none; padding:0; margin:22px 0 0; display:flex; flex-wrap:wrap; gap:8px}
+  .hero ul li{font-size:12.5px; font-weight:650; color:#e7e8fb; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); padding:6px 11px; border-radius:999px}
+  .hero .korean{font-size:13px; color:#b9bcdd; margin-top:18px}
+
+  /* builder */
+  .builder{margin-top:-104px; position:relative; z-index:2}
+  .builder .card{background:#fff; border:1px solid var(--line); border-radius:26px; box-shadow:0 24px 60px rgba(18,20,42,.16); padding:22px}
+  .builder .row{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,0.92fr); gap:24px}
+  @media (max-width:820px){ .builder .row{grid-template-columns:1fr} }
+  label.fieldlabel{display:block; font-size:12.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:8px}
+  .inputrow{display:flex; gap:8px}
+  input[type=text]{
+    flex:1 1 auto; min-width:0; font:inherit; font-weight:800; font-size:20px; color:var(--ink);
+    border:2px solid var(--line); border-radius:16px; padding:14px 16px; background:#fbfaff; transition:border-color .15s, box-shadow .15s;
+  }
+  input[type=text]:focus{outline:none; border-color:#b79bff; box-shadow:0 0 0 5px rgba(122,60,255,.12); background:#fff}
+  .btn{
+    appearance:none; border:0; cursor:pointer; font:inherit; font-weight:800; border-radius:16px; padding:14px 18px;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px; transition:transform .06s ease, box-shadow .15s, background .15s;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{color:#fff; background:linear-gradient(135deg,#ff3ea5,#7a3cff 70%); box-shadow:0 10px 24px rgba(122,60,255,.28)}
+  .btn-primary:hover{box-shadow:0 14px 30px rgba(122,60,255,.38)}
+  .btn-ghost{background:#f3f1fc; color:var(--ink2); border:1px solid var(--line)}
+  .btn-ghost:hover{background:#ece8fb}
+  .btn-block{width:100%}
+  .themes{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:18px 0 0}
+  .theme{
+    appearance:none; cursor:pointer; border:2px solid var(--line); background:#fff; border-radius:14px; padding:8px 6px 7px;
+    display:flex; flex-direction:column; align-items:center; gap:6px; font:inherit; font-size:11px; font-weight:800; color:var(--ink2); line-height:1.2;
+  }
+  .theme .sw{width:100%; height:26px; border-radius:9px; border:1px solid rgba(0,0,0,.06)}
+  .theme[aria-pressed="true"]{border-color:#7a3cff; box-shadow:0 0 0 4px rgba(122,60,255,.10)}
+  .theme[aria-pressed="true"] .sw{box-shadow:inset 0 0 0 2px rgba(255,255,255,.75)}
+  .theme[data-theme="neon"] .sw{background:linear-gradient(135deg,#0a0b1a,#250b4a 60%,#ff3ea5)}
+  .theme[data-theme="hanok"] .sw{background:linear-gradient(135deg,#fbf4e6,#e8d5b6 65%,#b3763a)}
+  .theme[data-theme="blossom"] .sw{background:linear-gradient(135deg,#fff1f6,#ffd7e5 65%,#e2648b)}
+  .theme[data-theme="minhwa"] .sw{background:linear-gradient(135deg,#0b0908,#2a2320 60%,#d8b56a)}
+
+  .canvaswrap{position:relative; border-radius:20px; overflow:hidden; background:#0a0b1a; box-shadow:0 20px 50px rgba(18,20,42,.28)}
+  canvas#card{display:block; width:100%; height:auto; aspect-ratio:4/5}
+  .actions{display:grid; gap:8px; margin-top:14px}
+  .actions .two{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .hint{font-size:12px; color:var(--muted); margin:12px 0 0}
+  .hint b{color:var(--ink2)}
+  .toast{position:fixed; left:50%; bottom:24px; transform:translate(-50%,20px); background:#12142a; color:#fff; font-size:13.5px; font-weight:700; padding:11px 16px; border-radius:12px; opacity:0; pointer-events:none; transition:all .25s; z-index:80}
+  .toast.on{opacity:1; transform:translate(-50%,0)}
+
+  /* sections */
+  section.block{margin:34px 0}
+  section.block > h2{font-size:clamp(20px,3.4vw,26px); letter-spacing:-.025em; margin:0 0 6px}
+  section.block > p.sub{margin:0 0 16px; color:var(--muted); font-size:14px}
+  .panel{background:#fff; border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px}
+  .sylgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px}
+  .syl{border:1px solid var(--line); border-radius:16px; padding:14px; background:linear-gradient(180deg,#fff,#fbfaff)}
+  .syl .big{font-size:44px; font-weight:900; line-height:1.1; letter-spacing:-.02em}
+  .syl .rom{font-size:14px; font-weight:800; color:var(--brand); text-transform:uppercase; letter-spacing:.1em}
+  .syl dl{margin:10px 0 0; display:grid; grid-template-columns:auto 1fr; gap:3px 10px; font-size:12.5px}
+  .syl dt{color:var(--muted); font-weight:700}
+  .syl dd{margin:0; color:var(--ink2)}
+  .syl dd code{font-size:15px}
+  .syl .mean{margin:10px 0 0; font-size:12.5px; color:var(--ink2); border-top:1px dashed var(--line); padding-top:8px}
+  .syl .mean b{color:var(--ink)}
+
+  .ideas{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+  @media (max-width:760px){ .ideas{grid-template-columns:1fr} }
+  .idea{border:1px solid var(--line); border-radius:18px; padding:16px; background:#fff}
+  .idea .han{font-size:30px; font-weight:900; letter-spacing:-.02em}
+  .idea .rom{font-size:12.5px; font-weight:800; color:var(--brand); letter-spacing:.08em; text-transform:uppercase}
+  .idea p{margin:6px 0 12px; font-size:13px; color:var(--muted)}
+  .idea button{width:100%; font-size:12.5px; padding:9px 12px; border-radius:12px}
+
+  .products{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+  @media (max-width:760px){ .products{grid-template-columns:1fr} }
+  .product{display:flex; flex-direction:column; border:1px solid var(--line); border-radius:18px; padding:16px; background:#fff; transition:border-color .15s, transform .12s}
+  .product:hover{border-color:#c9b7ff; transform:translateY(-2px); text-decoration:none}
+  .product .tag{font-size:11px; font-weight:900; letter-spacing:.1em; text-transform:uppercase; color:var(--brand)}
+  .product h3{margin:6px 0 4px; font-size:15.5px; letter-spacing:-.01em; color:var(--ink)}
+  .product p{margin:0 0 12px; font-size:12.5px; color:var(--muted); flex:1}
+  .product .price{font-weight:900; color:var(--ink); font-size:14px}
+  .product .go{margin-top:10px; font-weight:800; font-size:13px; color:var(--brand)}
+  .disclosure{font-size:11.5px; color:#8b90ad; margin-top:12px; line-height:1.6}
+
+  .how{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px}
+  @media (max-width:760px){ .how{grid-template-columns:1fr} }
+  .step{border:1px solid var(--line); border-radius:16px; padding:16px; background:#fff}
+  .step .n{width:26px; height:26px; border-radius:9px; background:linear-gradient(135deg,#ff3ea5,#7a3cff); color:#fff; font-size:13px; font-weight:900; display:grid; place-items:center; margin-bottom:8px}
+  .step h3{margin:0 0 4px; font-size:14.5px}
+  .step p{margin:0; font-size:12.5px; color:var(--muted)}
+
+  details.faq{background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:8px}
+  details.faq summary{cursor:pointer; font-weight:800; font-size:14.5px; list-style:none}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq p{margin:10px 0 0; font-size:13.5px; color:var(--ink2)}
+
+  footer{padding:34px 0 46px; color:var(--muted); font-size:12.5px; border-top:1px solid var(--line); margin-top:34px}
+  footer .links{display:flex; flex-wrap:wrap; gap:14px; margin-bottom:10px}
+  footer p{margin:0 0 6px}
+</style>
+</head>
+<body>
+<a class="skip" href="#builder">Skip to the name card maker</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./"><span class="mark">한</span><span>Hangul Name Card<small>Moneycalc Studio</small></span></a>
+    <nav>
+      <a href="#breakdown">Breakdown</a>
+      <a href="#ideas">Name ideas</a>
+      <a href="./">Calculators</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Free · no sign-up · 100% in your browser</span>
+    <h1>Your name, written in <span class="grad">Korean</span>.<br>Then turned into a card.</h1>
+    <p class="lead">Type your English name or nickname. We spell it in Hangul the way Koreans actually would, break it down syllable by syllable, and draw a 1080×1350 name card you can save, print, or set as your lock screen.</p>
+    <ul>
+      <li>✓ Instant Hangul</li>
+      <li>✓ Initial · vowel · final breakdown</li>
+      <li>✓ 4 K-culture themes</li>
+      <li>✓ PNG download</li>
+      <li>✓ Nothing uploaded</li>
+    </ul>
+    <p class="korean">한국 이름 카드 만들기 · Korean Name &amp; Hangul Card Maker</p>
+  </div>
+</section>
+
+<div class="builder wrap" id="builder">
+  <div class="card">
+    <div class="row">
+      <div>
+        <label class="fieldlabel" for="name">Your name in English (or Korean)</label>
+        <div class="inputrow">
+          <input type="text" id="name" value="Mina" maxlength="40" autocomplete="off" spellcheck="false" placeholder="e.g. Sophie, Jae, Kim Tae-yeon">
+        </div>
+        <div class="themes" role="group" aria-label="Card theme">
+          <button class="theme" type="button" data-theme="neon" aria-pressed="true"><span class="sw"></span>Neon Seoul</button>
+          <button class="theme" type="button" data-theme="hanok" aria-pressed="false"><span class="sw"></span>Hanok Cream</button>
+          <button class="theme" type="button" data-theme="blossom" aria-pressed="false"><span class="sw"></span>Cherry Blossom</button>
+          <button class="theme" type="button" data-theme="minhwa" aria-pressed="false"><span class="sw"></span>Minhwa Black</button>
+        </div>
+        <p class="hint" id="readline">—</p>
+        <div class="actions">
+          <button class="btn btn-primary btn-block" id="download" type="button">⤓ Download card (PNG · 1080×1350)</button>
+          <div class="two">
+            <button class="btn btn-ghost" id="share" type="button">Share on X</button>
+            <button class="btn btn-ghost" id="copy" type="button">Copy link</button>
+          </div>
+          <button class="btn btn-ghost btn-block" id="random" type="button">🎲 Try a random name</button>
+        </div>
+        <p class="hint">Your name never leaves this page — the card is drawn with the HTML canvas on your device.</p>
+      </div>
+      <div>
+        <div class="canvaswrap">
+          <canvas id="card" width="1080" height="1350" role="img" aria-label="Korean name card preview"></canvas>
+        </div>
+        <p class="hint" style="text-align:center">1080 × 1350 px · PNG · fits a phone lock screen or an Instagram post</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section class="block" id="breakdown">
+    <h2>Sound by sound</h2>
+    <p class="sub">Korean writes in syllable blocks. Each block is an initial consonant (초성), a vowel (중성) and sometimes a final consonant (종성).</p>
+    <div class="sylgrid" id="sylgrid"></div>
+  </section>
+
+  <section class="block" id="ideas">
+    <h2>Three Korean names that could be yours</h2>
+    <p class="sub">Native Korean names chosen for the sounds in your name — not a translation, just a good fit.</p>
+    <div class="ideas" id="ideas"></div>
+  </section>
+
+  <section class="block" id="products">
+    <h2>Keep going</h2>
+    <p class="sub">If the Hangul in your card made you want to read the real thing — these are the shortcuts we made for that.</p>
+    <div class="products">
+      <a class="product" href="https://whitemission.gumroad.com/l/read-hangul-starter-kit" target="_blank" rel="noopener sponsored">
+        <span class="tag">Learn to read</span>
+        <h3>ReadHangul Starter Kit</h3>
+        <p>7 short lessons, 227 phrases, 100 cut-out word cards and an offline trainer — so the letters on your card stop looking like decoration.</p>
+        <span class="price">$19</span>
+        <span class="go">Get the kit →</span>
+      </a>
+      <a class="product" href="https://whitemission.gumroad.com/l/seoul-travel-cafe-survival-kit" target="_blank" rel="noopener sponsored">
+        <span class="tag">Travel</span>
+        <h3>Seoul Travel &amp; Cafe Survival Kit</h3>
+        <p>A 24-page PDF and 6 pocket cards for ordering, paying and getting around — the sentences you actually need in Seoul.</p>
+        <span class="price">$5.99</span>
+        <span class="go">Get the kit →</span>
+      </a>
+      <a class="product" href="https://www.teepublic.com/user/shift-craft" target="_blank" rel="noopener sponsored">
+        <span class="tag">Wear it</span>
+        <h3>Korean Hangul T-Shirts</h3>
+        <p>Hangul type you can wear — tees, stickers and prints from the same studio.</p>
+        <span class="price">Shop</span>
+        <span class="go">See the designs →</span>
+      </a>
+    </div>
+    <p class="disclosure">The three cards above are paid products from the studio that made this tool. The name card you generate here is free and yours to keep.</p>
+  </section>
+
+  <section class="block" id="how">
+    <h2>How the spelling works</h2>
+    <p class="sub">Korean spells foreign names by sound, following the National Institute of Korean Language's rules (외래어 표기법).</p>
+    <div class="how">
+      <div class="step">
+        <div class="n">1</div>
+        <h3>Sounds, not letters</h3>
+        <p>"Emily" is not written letter by letter. It is heard as e-mil-li and written 에밀리.</p>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h3>Every block needs a vowel</h3>
+        <p>Korean has no standalone consonants. When English has a cluster, a small ㅡ is added: Chris → 크리스 (keu-ri-seu).</p>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h3>Final consonants are limited</h3>
+        <p>Only a few sounds can close a syllable (ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ). Others get a ㅡ: Mark → 마크, not 마rk.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Questions</h2>
+    <details class="faq"><summary>How do you turn an English name into Korean?</summary><p>Korean spells foreign names by sound, not by meaning. Each sound is mapped onto a syllable block: an initial consonant, a vowel, and an optional final consonant. The tool first checks a dictionary of standard spellings (Michael → 마이클, Sophie → 소피) and otherwise applies the same sound rules Koreans use, including the small ㅡ that appears in consonant clusters.</p></details>
+    <details class="faq"><summary>Does this site save or send my name?</summary><p>No. Everything — the spelling and the card image — happens inside your browser. There is no server, no account, no upload and no analytics on your input.</p></details>
+    <details class="faq"><summary>Can I use the card as a wallpaper or print it?</summary><p>Yes. The PNG is 1080×1350 px, which fits phone lock screens, 4:5 social posts and normal print sizes. Use it for yourself, a gift, or a fan project — just don't resell the image itself or the tool.</p></details>
+    <details class="faq"><summary>Why does my name have extra ㅡ or ㅇ?</summary><p>Korean needs a vowel in every syllable, so ㅡ fills the gap in clusters (프, 스, 크). ㅇ is silent at the start of a syllable and is only a placeholder when a syllable begins with a vowel sound (아, 이, 은).</p></details>
+    <details class="faq"><summary>Is this my official Korean name?</summary><p>It is the spelling Koreans would write and say. It is not a legal Korean name — that requires a family registration (가족관계등록) at a district office.</p></details>
+    <details class="faq"><summary>My name looks wrong — why?</summary><p>Names outside the built-in dictionary go through the general sound rules, which handle most names but can miss unusual spellings (Niamh, Wojciech, names with silent French endings). Try typing the name the way it sounds instead — "Neev" instead of "Niamh".</p></details>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="./">Salary &amp; tax calculators (한국어)</a>
+      <a href="year-end-tax.html">2026 연말정산 계산기</a>
+      <a href="https://whitemission.gumroad.com/l/read-hangul-starter-kit" rel="noopener sponsored" target="_blank">ReadHangul Starter Kit</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+    <p><b>Korean Name &amp; Hangul Card Maker</b> · a free tool from Moneycalc Studio. Spelling follows Korea's official foreign-word romanization rules; a dictionary covers common names and the rule engine covers the rest.</p>
+    <p>No accounts, no tracking of what you type. The card is generated on your device.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script id="kh-core">
+/*!
+ * Korean Name & Hangul Core v1.0
+ * English -> Hangul name transcription, syllable decomposition,
+ * Revised Romanization, meanings and native-name suggestions.
+ * No DOM / no network. Testable in QuickJS, Node, or the browser.
+ */
+(function (root) {
+  'use strict';
+
+  /* ---------------------------------------------------------------- jamo */
+  var ONSET_LIST = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+  var VOWEL_LIST = ['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅘ','ㅙ','ㅚ','ㅛ','ㅜ','ㅝ','ㅞ','ㅟ','ㅠ','ㅡ','ㅢ','ㅣ'];
+  var CODA_LIST  = ['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+  var SBASE = 0xAC00, SLAST = 0xD7A3;
+
+  function isHangulSyllable(ch) {
+    if (!ch) return false;
+    var c = ch.charCodeAt(0);
+    return c >= SBASE && c <= SLAST;
+  }
+  function compose(onset, vowel, coda) {
+    var o = ONSET_LIST.indexOf(onset), v = VOWEL_LIST.indexOf(vowel), c = CODA_LIST.indexOf(coda || '');
+    if (o < 0 || v < 0 || c < 0) return '';
+    return String.fromCharCode(SBASE + (o * 21 + v) * 28 + c);
+  }
+  function decompose(ch) {
+    if (!isHangulSyllable(ch)) return null;
+    var code = ch.charCodeAt(0) - SBASE;
+    return {
+      onset: ONSET_LIST[Math.floor(code / 588)],
+      vowel: VOWEL_LIST[Math.floor((code % 588) / 28)],
+      coda:  CODA_LIST[code % 28]
+    };
+  }
+
+  /* -------------------------------------------------------- romanization */
+  var ROM_O = {'ㄱ':'g','ㄲ':'kk','ㄴ':'n','ㄷ':'d','ㄸ':'tt','ㄹ':'r','ㅁ':'m','ㅂ':'b','ㅃ':'pp','ㅅ':'s','ㅆ':'ss','ㅇ':'','ㅈ':'j','ㅉ':'jj','ㅊ':'ch','ㅋ':'k','ㅌ':'t','ㅍ':'p','ㅎ':'h'};
+  var ROM_V = {'ㅏ':'a','ㅐ':'ae','ㅑ':'ya','ㅒ':'yae','ㅓ':'eo','ㅔ':'e','ㅕ':'yeo','ㅖ':'ye','ㅗ':'o','ㅘ':'wa','ㅙ':'wae','ㅚ':'oe','ㅛ':'yo','ㅜ':'u','ㅝ':'wo','ㅞ':'we','ㅟ':'wi','ㅠ':'yu','ㅡ':'eu','ㅢ':'ui','ㅣ':'i'};
+  var ROM_C = {'':'','ㄱ':'k','ㄲ':'k','ㄳ':'k','ㄴ':'n','ㄵ':'n','ㄶ':'n','ㄷ':'t','ㄹ':'l','ㄺ':'k','ㄻ':'m','ㄼ':'l','ㄽ':'l','ㄾ':'l','ㄿ':'p','ㅀ':'l','ㅁ':'m','ㅂ':'p','ㅄ':'p','ㅅ':'t','ㅆ':'t','ㅇ':'ng','ㅈ':'t','ㅊ':'t','ㅋ':'k','ㅌ':'t','ㅍ':'p','ㅎ':'t'};
+
+  var SOUND_O = {'ㄱ':'g / k','ㄲ':'kk','ㄴ':'n','ㄷ':'d / t','ㄸ':'tt','ㄹ':'r / l','ㅁ':'m','ㅂ':'b / p','ㅃ':'pp','ㅅ':'s','ㅆ':'ss','ㅇ':'(silent)','ㅈ':'j','ㅉ':'jj','ㅊ':'ch','ㅋ':'k','ㅌ':'t','ㅍ':'p','ㅎ':'h'};
+  var SOUND_V = {'ㅏ':'a','ㅐ':'ae','ㅑ':'ya','ㅒ':'yae','ㅓ':'eo','ㅔ':'e','ㅕ':'yeo','ㅖ':'ye','ㅗ':'o','ㅘ':'wa','ㅙ':'wae','ㅚ':'oe','ㅛ':'yo','ㅜ':'u','ㅝ':'wo','ㅞ':'we','ㅟ':'wi','ㅠ':'yu','ㅡ':'eu','ㅢ':'ui','ㅣ':'i'};
+  var SOUND_C = {'':'(none)','ㄱ':'k','ㄲ':'k','ㄳ':'k','ㄴ':'n','ㄵ':'n','ㄶ':'n','ㄷ':'t','ㄹ':'l','ㄺ':'k','ㄻ':'m','ㄼ':'l','ㄽ':'l','ㄾ':'l','ㄿ':'p','ㅀ':'l','ㅁ':'m','ㅂ':'p','ㅄ':'p','ㅅ':'t','ㅆ':'t','ㅇ':'ng','ㅈ':'t','ㅊ':'t','ㅋ':'k','ㅌ':'t','ㅍ':'p','ㅎ':'t'};
+  var NAME_O = {'ㄱ':'giyeok','ㄲ':'ssang-giyeok','ㄴ':'nieun','ㄷ':'digeut','ㄸ':'ssang-digeut','ㄹ':'rieul','ㅁ':'mieum','ㅂ':'bieup','ㅃ':'ssang-bieup','ㅅ':'siot','ㅆ':'ssang-siot','ㅇ':'ieung','ㅈ':'jieut','ㅉ':'ssang-jieut','ㅊ':'chieut','ㅋ':'kieuk','ㅌ':'tieut','ㅍ':'pieup','ㅎ':'hieut'};
+  var NAME_V = {'ㅏ':'a','ㅐ':'ae','ㅑ':'ya','ㅒ':'yae','ㅓ':'eo','ㅔ':'e','ㅕ':'yeo','ㅖ':'ye','ㅗ':'o','ㅘ':'wa','ㅙ':'wae','ㅚ':'oe','ㅛ':'yo','ㅜ':'u','ㅝ':'wo','ㅞ':'we','ㅟ':'wi','ㅠ':'yu','ㅡ':'eu','ㅢ':'ui','ㅣ':'i'};
+  var NAME_C = {'':'(none)','ㄱ':'giyeok','ㄲ':'ssang-giyeok','ㄳ':'giyeok-siot','ㄴ':'nieun','ㄵ':'nieun-jieut','ㄶ':'nieun-hieut','ㄷ':'digeut','ㄹ':'rieul','ㄺ':'rieul-giyeok','ㄻ':'rieul-mieum','ㄼ':'rieul-bieup','ㄽ':'rieul-siot','ㄾ':'rieul-tieut','ㄿ':'rieul-pieup','ㅀ':'rieul-hieut','ㅁ':'mieum','ㅂ':'bieup','ㅄ':'bieup-siot','ㅅ':'siot','ㅆ':'ssang-siot','ㅇ':'ieung','ㅈ':'jieut','ㅊ':'chieut','ㅋ':'kieuk','ㅌ':'tieut','ㅍ':'pieup','ㅎ':'hieut'};
+
+  function romanizeSyllable(ch) {
+    var d = decompose(ch);
+    if (!d) return ch;
+    return ROM_O[d.onset] + ROM_V[d.vowel] + ROM_C[d.coda];
+  }
+  /* Romanize a whole string; non-Hangul characters pass through. */
+  function romanize(text, opts) {
+    opts = opts || {};
+    var s = String(text == null ? '' : text), out = [];
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      if (isHangulSyllable(ch)) {
+        out.push(romanizeSyllable(ch));
+        if (opts.hyphen) {
+          var nxt = s.charAt(i + 1);
+          if (isHangulSyllable(nxt)) out.push('-');
+        }
+      } else {
+        out.push(ch);
+      }
+    }
+    return out.join('');
+  }
+
+  /* ------------------------------------------------------ name dictionary */
+  /* Standard Korean spellings (외래어 표기법) for frequent English names.
+     The rule engine handles everything that is not listed here. */
+  var DICTIONARY = {
+    /* female */
+    emily:'에밀리', emma:'엠마', olivia:'올리비아', ava:'에이바', sophia:'소피아', isabella:'이저벨라',
+    mia:'미아', charlotte:'샬럿', amelia:'아멜리아', harper:'하퍼', evelyn:'에벌린', abigail:'애비게일',
+    ella:'엘라', elizabeth:'엘리자베스', camila:'카밀라', luna:'루나', sofia:'소피아', avery:'에이버리',
+    mila:'밀라', aria:'아리아', scarlett:'스칼렛', penelope:'페넬로피', layla:'레일라', chloe:'클로이',
+    victoria:'빅토리아', madison:'매디슨', eleanor:'엘리너', grace:'그레이스', nora:'노라', riley:'라일리',
+    zoey:'조이', zoe:'조이', hazel:'헤이즐', lily:'릴리', ellie:'엘리', violet:'바이올렛', lillian:'릴리언',
+    stella:'스텔라', aurora:'오로라', natalie:'내털리', emilia:'에밀리아', hannah:'한나', sarah:'사라',
+    sara:'사라', ashley:'애슐리', jessica:'제시카', rachel:'레이첼', kaitlyn:'케이틀린', megan:'메건',
+    sophie:'소피', lucy:'루시', ruby:'루비', ivy:'아이비', rose:'로즈', daisy:'데이지', jasmine:'재스민',
+    nina:'니나', maya:'마야', lena:'레나', clara:'클라라', alice:'앨리스', anna:'안나', anne:'앤',
+    jane:'제인', kate:'케이트', katie:'케이티', kelly:'켈리', amy:'에이미', jennifer:'제니퍼',
+    michelle:'미셸', nicole:'니콜', stephanie:'스테퍼니', christina:'크리스티나', tiffany:'티파니',
+    amber:'앰버', brooke:'브룩', paige:'페이지', faith:'페이스', hope:'호프', joy:'조이', summer:'서머',
+    winter:'윈터', autumn:'오텀', sky:'스카이', river:'리버', wren:'렌', bella:'벨라', coco:'코코',
+    mimi:'미미', lulu:'룰루', sunny:'써니', star:'스타', angel:'엔젤', yuna:'유나', yena:'예나',
+    yoona:'윤아', jennie:'제니', lisa:'리사', jisoo:'지수', rosé:'로제', roseanne:'로지앤', taeyeon:'태연',
+    nayeon:'나연', mina:'미나', sana:'사나', momo:'모모', jihyo:'지효', chaeyoung:'채영', dahyun:'다현',
+    tzuyu:'쯔위', irene:'아이린', seulgi:'슬기', wendy:'웬디', joy2:'조이', karina:'카리나', winter2:'윈터',
+    /* male */
+    michael:'마이클', james:'제임스', robert:'로버트', john:'존', david:'데이비드', william:'윌리엄',
+    richard:'리처드', joseph:'조지프', thomas:'토머스', charles:'찰스', daniel:'대니얼', matthew:'매튜',
+    anthony:'앤서니', mark:'마크', donald:'도널드', steven:'스티븐', andrew:'앤드루', paul:'폴',
+    joshua:'조슈아', kenneth:'케네스', kevin:'케빈', brian:'브라이언', george:'조지', timothy:'티머시',
+    ronald:'로널드', jason:'제이슨', edward:'에드워드', jeffrey:'제프리', ryan:'라이언', jacob:'제이컵',
+    gary:'게리', nicholas:'니컬러스', eric:'에릭', jonathan:'조너선', stephen:'스티븐', larry:'래리',
+    justin:'저스틴', scott:'스콧', brandon:'브랜던', benjamin:'벤저민', samuel:'새뮤얼', frank:'프랭크',
+    gregory:'그레고리', raymond:'레이먼드', alexander:'알렉산더', patrick:'패트릭', jack:'잭',
+    dennis:'데니스', jerry:'제리', tyler:'타일러', aaron:'에런', adam:'애덤', henry:'헨리',
+    nathan:'네이선', douglas:'더글러스', zachary:'재커리', peter:'피터', kyle:'카일', noah:'노아',
+    ethan:'이선', liam:'리엄', mason:'메이슨', lucas:'루카스', oliver:'올리버', elijah:'일라이자',
+    logan:'로건', caleb:'케일럽', isaac:'아이작', evan:'에번', leo:'레오', owen:'오언', luke:'루크',
+    miles:'마일스', ian:'이언', sean:'숀', chris:'크리스', christopher:'크리스토퍼', nick:'닉',
+    alex:'알렉스', sam:'샘', max:'맥스', ben:'벤', tom:'톰', dan:'댄', joe:'조', will:'윌',
+    jake:'제이크', mike:'마이크', josh:'조시', josephine:'조지핀', kai:'카이', aiden:'에이든',
+    aidan:'에이든', jay:'제이', kay:'케이', ray:'레이', roy:'로이', lee:'리', kim:'킴', jordan:'조던',
+    taylor:'테일러', casey:'케이시', alexis:'알렉시스', charlie:'찰리', jamie:'제이미', jesse:'제시',
+    jess:'제스', pat:'팻', robin:'로빈', dana:'데이나', morgan:'모건', quinn:'퀸', reese:'리스',
+    /* K-pop stage names */
+    jungkook:'정국', jimin:'지민', jin:'진', suga:'슈가', rm:'알엠', jhope:'제이홉', namjoon:'남준',
+    yoongi:'윤기', hoseok:'호석', seokjin:'석진', taehyung:'태형', baekhyun:'백현', chanyeol:'찬열',
+    sehun:'세훈', suho:'수호', taemin:'태민', minho:'민호', jackson2:'잭슨', jinyoung:'진영',
+    /* places / words people often type */
+    seoul:'서울', korea:'코리아', hangul:'한글', busan:'부산', jeju:'제주',
+    /* modern / trending baby names */
+    isla:'아일라', gwen:'그웬', cleo:'클레오', rhea:'리아', wyatt:'와이엇', kylo:'카일로',
+    piper:'파이퍼', iris:'아이리스', mabel:'메이블', elio:'엘리오', hugo:'휴고', arlo:'알로',
+    nova:'노바', rowan:'로완', theo:'테오', sage:'세이지', maeve:'메이브', sloane:'슬론',
+    freya:'프레이아', axel:'악셀', jasper:'재스퍼', tessa:'테사', vera:'베라', yara:'야라',
+    zara:'자라', soren:'소렌', dexter:'덱스터', juno:'주노', otis:'오티스', nico:'니코',
+    kira:'키라', fiona:'피오나', landon:'랜던', xander:'잰더', ursula:'우르술라', willa:'윌라',
+    vince:'빈스', zane:'제인', dax:'댁스', ziggy:'지기', silas:'사일러스', ezra:'에즈라',
+    bodhi:'보디', orla:'올라', reid:'리드', mary:'메리', harry:'해리', carrie:'캐리',
+    larry2:'래리', barry:'배리', jerry2:'제리', rosie:'로지', poppy:'포피', felix:'펠릭스',
+    oscar:'오스카', levi:'리바이', nolan:'놀런', declan:'데클런', finn:'핀', ronan:'로넌',
+    callum:'캘럼', rowan2:'로완', theodore:'시어도어', sebastian:'세바스찬', matteo:'마테오',
+    luca:'루카', amara:'아마라', nadia:'나디아', leila:'레일라', salma:'살마', milo:'마일로',
+    otto:'오토', enzo:'엔조', ezra2:'에즈라', harlow:'할로', blair:'블레어', sasha:'사샤'
+  };
+
+  /* -------------------------------------------------- syllable meanings */
+  /* short gloss = one or two words used on the card; long = tooltip/table */
+  var MEANINGS = {
+    '가':['center','the middle · going'], '강':['river','river · strong'],
+    '건':['build','to build · healthy'], '경':['bright','bright · capital city'],
+    '고':['high','high · ancient'], '규':['standard','standard · rule'],
+    '근':['root','root · close'], '기':['energy','energy · foundation'],
+    '나':['me','“me” · myself'], '남':['south','south · man'],
+    '다':['all','all · everything'], '단':['firm','single · firm'],
+    '달':['moon','moon'], '대':['great','great · generation'],
+    '덕':['virtue','virtue'], '도':['path','path · way'],
+    '동':['east','east · together'], '두':['two','two'],
+    '라':['silk','silk · net'], '래':['coming','coming · future'],
+    '로':['road','road · way'], '루':['dew','dew · flow'],
+    '류':['flow','flow'], '리':['reason','reason · village'],
+    '린':['forest','forest (림)'], '마':['mind','mind · heart'],
+    '매':['plum','plum blossom'], '명':['bright','bright · name'],
+    '모':['gather','to gather'], '민':['people','people · quick'],
+    '바':['wish','to wish'], '배':['pear','pear · boat'],
+    '백':['white','white · hundred'], '버':['spirit','spirit · root'],
+    '범':['tiger','tiger'], '별':['star','star'], '보':['treasure','treasure · to see'],
+    '봄':['spring','spring'], '봉':['peak','peak · phoenix'],
+    '부':['wealth','wealth · to float'], '빈':['empty','empty · guest'],
+    '사':['thought','thought · four'], '산':['mountain','mountain'],
+    '상':['always','always · top'], '새':['bird','bird · new'],
+    '서':['bright west','west · to shine'], '석':['stone','stone'],
+    '선':['good','good · first'], '설':['snow','snow · new year'],
+    '성':['star castle','star · castle'], '세':['world','world · three'],
+    '소':['small pine','small · pine'], '솔':['pine','pine tree'],
+    '수':['water','water · excellence'], '숙':['pure','pure · deep'],
+    '순':['pure','pure'], '승':['victory','victory'],
+    '시':['poem','poem · to begin'], '신':['new','new · god'],
+    '아':['elegance','elegance · “ah”'], '안':['peace','inner · peace'],
+    '영':['glory','long · glory'], '예':['beautiful','beautiful · yes'],
+    '오':['come','five · to come'], '온':['warm whole','whole · warm'],
+    '우':['rain','rain · above'], '원':['origin','origin · circle'],
+    '유':['flow','to flow · to have'], '은':['silver','silver · grace'],
+    '이':['pear blossom','this · two · pear blossom'], '인':['human','human · seal'],
+    '일':['one','one · day'], '자':['child','child · jade'],
+    '재':['talent','talent · wealth'], '정':['clean','clean · affection'],
+    '제':['offering','to offer · make'], '조':['morning','morning · bird'],
+    '주':['master','master · red · jewel'], '준':['handsome','handsome · standard'],
+    '지':['earth','earth · wisdom'], '진':['true','true · pearl'],
+    '찬':['shine','to praise · shine'], '채':['color','color · to pick'],
+    '천':['sky','sky · thousand'], '초':['candle','candle · beginning'],
+    '태':['sun','great · sun'], '트':['t sound','the “t” sound'],
+    '파':['wave','wave · green'], '하':['summer','summer · sky-light'],
+    '한':['one Korea','one · Korea · big'], '해':['sun','sun · sea'],
+    '현':['deep','present · deep'], '형':['elder','elder brother'],
+    '혜':['grace','grace'], '호':['lake','lake · tiger'],
+    '화':['flower','flower · harmony'], '효':['devotion','devotion'],
+    '후':['after','after · king'], '희':['joy','joy · bright'],
+    '히':['h sound','the “h” sound'], '카':['ka sound','the “ka” sound'],
+    '케':['ke sound','the “ke” sound'], '코':['ko sound','the “ko” sound'],
+    '쿠':['ku sound','the “ku” sound'], '크':['k sound','the “k” sound'],
+    '터':['teo sound','the “teo” sound'], '토':['earth','earth · rabbit'],
+    '티':['ti sound','the “ti” sound'], '페':['pe sound','the “pe” sound'],
+    '퍼':['spread','to spread'], '포':['harbor','harbor · to embrace'],
+    '프':['p sound','the “p” sound'], '피':['blood','blood · the “pi” sound'],
+    '필':['certain','certain · brush'], '란':['orchid','orchid'],
+    '러':['flow','flow'], '레':['re sound','the “re” sound'],
+    '렌':['ren sound','the “ren” sound'], '메':['me sound','the “me” sound'],
+    '믹':['mik sound','the “mik” sound'], '미':['beauty','beauty'],
+    '베':['be sound','the “be” sound'], '벨':['bell','bell'],
+    '브':['b sound','the “b” sound'], '비':['rain','rain · the “bi” sound'],
+    '송':['pine song','pine · song'], '스':['s sound','the “s” sound'],
+    '슬':['wisdom','wisdom'], '실':['thread','thread · real'],
+    '엘':['el sound','the “el” sound'], '여':['yeo','woman · “yeo”'],
+    '연':['lotus','lotus · soft'], '열':['fire','fire · ten'],
+    '옥':['jade','jade'], '완':['complete','complete'],
+    '운':['cloud','cloud · luck'], '울':['fence','fence · cry'],
+    '윤':['shine','to shine · wheel'], '율':['rhythm','rhythm'],
+    '의':['righteous','righteousness'], '장':['long','long · market'],
+    '전':['whole','whole · before'], '절':['bamboo','bamboo · temple'],
+    '종':['bell','bell · seed'], '좋':['good','good'],
+    '중':['middle','middle'], '즌':['jeun','the “jeun” sound'],
+    '착':['kind','kind · to settle'], '창':['window','window · bright'],
+    '클':['clear sound','the “keul” sound'], '테':['te sound','the “te” sound'],
+    '렉':['rek sound','the “rek” sound'], '센':['sen sound','the “sen” sound'],
+    '딘':['din sound','the “din” sound'], '맨':['man sound','the “man” sound'],
+    '든':['deun sound','the “deun” sound'], '번':['beon sound','the “beon” sound'],
+    '틴':['tin sound','the “tin” sound'], '스2':['s','s']
+  };
+
+  function meaningOf(ch) {
+    var m = MEANINGS[ch];
+    if (m) return { short: m[0], long: m[1] };
+    var d = decompose(ch);
+    if (!d) return { short: 'sound', long: 'sound' };
+    var r = romanizeSyllable(ch);
+    return { short: '“' + r + '” sound', long: 'a smooth “' + r + '” sound' };
+  }
+
+  /* ------------------------------------------------ English → Hangul engine */
+  var DBL = {bb:'ㅂ',dd:'ㄷ',ff:'ㅍ',gg:'ㄱ',ll:'ㄹ',mm:'ㅁ',nn:'ㄴ',pp:'ㅍ',rr:'ㄹ',ss:'ㅅ',tt:'ㅌ',zz:'ㅈ',cc:'ㅋ'};
+  var DBL_CODA_OK = {'ㅂ':1,'ㄷ':1,'ㅍ':1,'ㄱ':1,'ㄹ':1,'ㅁ':1,'ㄴ':1,'ㅌ':1};
+  /* consonants that may close a Korean syllable (받침) */
+  var CODA_OK = {'ㅁ':1,'ㄴ':1,'ㅇ':1,'ㄹ':1,'ㄱ':1,'ㅋ':1,'ㅂ':1,'ㅍ':1};
+  var CODA_MAP = {'ㅁ':'ㅁ','ㄴ':'ㄴ','ㅇ':'ㅇ','ㄹ':'ㄹ','ㄱ':'ㄱ','ㅋ':'ㄱ','ㅂ':'ㅂ','ㅍ':'ㅂ','ㄷ':'ㄷ','ㅌ':'ㄷ','ㅈ':'ㄷ','ㅊ':'ㄷ','ㅎ':'ㄷ'};
+  var SINGLE_V = {a:'ㅏ', e:'ㅔ', i:'ㅣ', o:'ㅗ', u:'ㅜ', y:'ㅣ'};
+  var LONG_V = {a:['ㅔ','ㅣ'], e:['ㅣ'], i:['ㅏ','ㅣ'], o:['ㅗ'], u:['ㅠ'], y:['ㅏ','ㅣ']};
+  var CONS = {b:'ㅂ', d:'ㄷ', f:'ㅍ', g:'ㄱ', h:'ㅎ', j:'ㅈ', k:'ㅋ', l:'ㄹ', m:'ㅁ', n:'ㄴ', p:'ㅍ', q:'ㅋ', r:'ㄹ', s:'ㅅ', t:'ㅌ', v:'ㅂ', z:'ㅈ'};
+
+  var VOWEL_DIGRAPHS = {
+    'ai':['ㅔ','ㅣ'], 'ay':['ㅔ','ㅣ'], 'ei':['ㅔ','ㅣ'], 'ey':['ㅔ','ㅣ'],
+    'au':['ㅗ'], 'aw':['ㅗ'], 'oa':['ㅗ'], 'oo':['ㅜ'], 'ou':['ㅗ'], 'ow':['ㅗ'],
+    'oi':['ㅗ','ㅣ'], 'oy':['ㅗ','ㅣ'],
+    'ee':['ㅣ'], 'ea':['ㅣ'], 'ie':['ㅣ'], 'ue':['ㅜ'], 'ui':['ㅜ','ㅣ'],
+    'eu':['ㅠ'], 'ew':['ㅠ'], 'oe':['ㅗ','ㅣ'],
+    'ya':['ㅑ'], 'yo':['ㅛ'], 'yu':['ㅠ'], 'ye':['ㅖ'], 'yi':['ㅣ'],
+    'wa':['ㅘ'], 'wo':['ㅝ'], 'we':['ㅞ'], 'wi':['ㅟ'],
+    'ae':['ㅔ','ㅣ'], 'ea2':['ㅣ']
+  };
+
+  /* Turn a phoneme token list into Hangul syllables. */
+  function buildSyllables(tokens) {
+    var out = [], cur = null;
+    function flush() { if (cur && cur.vowel) out.push(cur); cur = null; }
+    for (var i = 0; i < tokens.length; i++) {
+      var tk = tokens[i];
+      if (tk.t === 'c') {
+        var nxt = tokens[i + 1];
+        var nextIsVowel = !!(nxt && nxt.t === 'v');
+        if (!nextIsVowel && cur && cur.vowel && !cur.coda && CODA_OK[tk.p] && CODA_MAP[tk.p]) {
+          cur.coda = CODA_MAP[tk.p];
+          continue;
+        }
+        flush();
+        cur = { onset: tk.p, vowel: nextIsVowel ? null : 'ㅡ', coda: '' };
+      } else {
+        for (var k = 0; k < tk.p.length; k++) {
+          var v = tk.p[k];
+          if (cur && !cur.vowel) { cur.vowel = v; }
+          else { flush(); cur = { onset: 'ㅇ', vowel: v, coda: '' }; }
+        }
+      }
+    }
+    flush();
+    var res = '';
+    for (var j = 0; j < out.length; j++) {
+      res += compose(out[j].onset, out[j].vowel, out[j].coda);
+    }
+    return res;
+  }
+
+  /* Rule-based English word → Hangul. */
+  function englishWordToHangul(word) {
+    var w = String(word || '').toLowerCase().replace(/[^a-z]/g, '');
+    if (!w) return '';
+    var len = w.length, i;
+    var silent = [];
+    for (i = 0; i < len; i++) silent[i] = false;
+    var longAt = -1;
+    /* magic final -e: "Kate", "Luke", "Grace" lengthen the vowel and go silent */
+    if (len >= 3 && w.charAt(len - 1) === 'e') {
+      var cb = w.charAt(len - 2), vb = w.charAt(len - 3);
+      if ('bcdfgkmnpstvz'.indexOf(cb) >= 0 && 'aeiou'.indexOf(vb) >= 0) {
+        silent[len - 1] = true;
+        longAt = len - 3;
+      }
+    }
+    var tokens = [];
+    function C(p) { tokens.push({ t: 'c', p: p }); }
+    function V(a) { tokens.push({ t: 'v', p: a }); }
+
+    i = 0;
+    while (i < len) {
+      if (silent[i]) { i++; continue; }
+      var c0 = w.charAt(i), c1 = w.charAt(i + 1), c2 = w.charAt(i + 2);
+
+      /* three-letter clusters */
+      if (c0 === 't' && c1 === 'c' && c2 === 'h') { C('ㅊ'); i += 3; continue; }
+      if (c0 === 's' && c1 === 'c' && c2 === 'h') { C('ㅅ'); V(['ㅠ']); i += 3; continue; }
+      if (c0 === 'e' && c1 === 'a' && c2 === 'u') { V(['ㅗ']); i += 3; continue; }
+
+      /* two-letter consonants */
+      if (c0 === 'c' && c1 === 'h') { C('ㅊ'); i += 2; continue; }
+      if (c0 === 's' && c1 === 'h') { C('ㅅ'); i += 2; continue; }
+      if (c0 === 'p' && c1 === 'h') { C('ㅍ'); i += 2; continue; }
+      if (c0 === 't' && c1 === 'h') { C(i === 0 ? 'ㅌ' : 'ㅅ'); i += 2; continue; }
+      if (c0 === 'g' && c1 === 'h') { C('ㄱ'); i += 2; continue; }
+      if (c0 === 'w' && c1 === 'h') { C('ㅎ'); i += 2; continue; }
+      if (c0 === 'c' && c1 === 'k') { C('ㄱ'); i += 2; continue; }
+      if (c0 === 'r' && c1 === 'h' && i === 0) { C('ㄹ'); i += 2; continue; }
+      if (c0 === 'c' && c1 === 'e' && !c2) { C('ㅅ'); i += 2; continue; }
+      if (c0 === 'n' && c1 === 'g') { C('ㅇ'); i += 2; continue; }
+      if (c0 === 'q' && c1 === 'u') { C('ㅋ'); V(['ㅟ']); i += 2; continue; }
+      if (c0 === 'k' && c1 === 'n' && i === 0) { C('ㄴ'); i += 2; continue; }
+      if (c0 === 'w' && c1 === 'r' && i === 0) { C('ㄹ'); i += 2; continue; }
+      if (c0 === 'p' && c1 === 's' && i === 0) { C('ㅅ'); i += 2; continue; }
+
+      /* doubled consonants */
+      if (c0 === c1 && c0 && DBL[c0 + c1]) {
+        var dp = DBL[c0 + c1];
+        if (DBL_CODA_OK[dp] && c2 && 'aeiou'.indexOf(c2) >= 0) { C(dp); C(dp); i += 2; continue; }
+        C(dp); i += 2; continue;
+      }
+
+      /* r-coloured word endings: -ar, -er, -or, -ur, -ir */
+      if (c1 === 'r' && !c2) {
+        if (c0 === 'a') { V(['ㅏ']); i += 2; continue; }
+        if ('eiouy'.indexOf(c0) >= 0) { V(['ㅓ']); i += 2; continue; }
+      }
+
+      /* "ary" ending: Mary, Carrie */
+      if (c0 === 'a' && c1 === 'r' && c2 === 'y' && i + 3 === len) { V(['ㅔ']); i += 1; continue; }
+
+      /* vowel digraphs */
+      var two = c0 + c1;
+      if ('aeiouy'.indexOf(c0) >= 0 && VOWEL_DIGRAPHS[two]) {
+        var vp = VOWEL_DIGRAPHS[two];
+        if (two === 'ai' && (c2 === '' || 'aeiou'.indexOf(c2) >= 0)) vp = ['ㅏ', 'ㅣ'];
+        V(vp); i += 2; continue;
+      }
+
+      /* short a before a nasal that closes the syllable: Dan, Sam, Frank */
+      if (c0 === 'a' && (c1 === 'n' || c1 === 'm') && c1 !== c2 && (c2 === '' || 'aeiou'.indexOf(c2) < 0)) {
+        V(['ㅐ']); i += 1; continue;
+      }
+
+      /* single vowels */
+      if ('aeiouy'.indexOf(c0) >= 0) {
+        if (i === longAt) { V(LONG_V[c0]); i += 1; continue; }
+        V([SINGLE_V[c0]]); i += 1; continue;
+      }
+
+      /* c is soft before e / i / y, g is soft before e / i / y */
+      if (c0 === 'c') { C((c1 === 'e' || c1 === 'i' || c1 === 'y') ? 'ㅅ' : 'ㅋ'); i += 1; continue; }
+      if (c0 === 'g') { C((c1 === 'e' || c1 === 'i' || c1 === 'y') ? 'ㅈ' : 'ㄱ'); i += 1; continue; }
+      if (c0 === 'x') { if (tokens.length) C('ㄱ'); C('ㅅ'); i += 1; continue; }
+      if (c0 === 'w') { i += 1; continue; }
+      if (CONS[c0]) { C(CONS[c0]); i += 1; continue; }
+      i += 1;
+    }
+    return buildSyllables(tokens);
+  }
+
+  /* ------------------------------------------------------------ transcribe */
+  function titleCase(s) {
+    return String(s || '').replace(/(^|[\s\-'])([a-z])/g, function (m, p1, p2) { return p1 + p2.toUpperCase(); });
+  }
+
+  function analyze(hangul) {
+    var out = [];
+    var clean = String(hangul || '').replace(/\s+/g, '');
+    for (var i = 0; i < clean.length; i++) {
+      var ch = clean.charAt(i);
+      var d = decompose(ch);
+      if (!d) continue;
+      var mean = meaningOf(ch);
+      out.push({
+        char: ch,
+        roman: romanizeSyllable(ch),
+        onset: { jamo: d.onset, sound: SOUND_O[d.onset], name: NAME_O[d.onset] },
+        vowel: { jamo: d.vowel, sound: SOUND_V[d.vowel], name: NAME_V[d.vowel] },
+        coda:  { jamo: d.coda,  sound: SOUND_C[d.coda],  name: NAME_C[d.coda] },
+        meaning: mean
+      });
+    }
+    return out;
+  }
+
+  function transcribe(input) {
+    var raw = String(input == null ? '' : input).trim().replace(/\s+/g, ' ');
+    if (!raw) return { input: '', hangul: '', roman: '', romanHyphen: '', words: [], syllables: [] };
+
+    /* already Korean? keep it */
+    if (/[가-힣]/.test(raw)) {
+      var syl = analyze(raw);
+      return {
+        input: raw,
+        hangul: raw,
+        roman: romanize(raw),
+        romanHyphen: romanize(raw, { hyphen: true }),
+        words: [{ english: titleCase(romanize(raw)), hangul: raw, source: 'hangul' }],
+        syllables: syl,
+        fromDictionary: false
+      };
+    }
+
+    var parts = raw.split(/[\s\-_\/']+/).filter(Boolean);
+    var words = parts.map(function (p) {
+      var key = p.toLowerCase().replace(/[^a-z]/g, '');
+      var hit = DICTIONARY[key];
+      var h = hit ? hit : englishWordToHangul(p);
+      return { english: titleCase(p), hangul: h || '', source: hit ? 'dictionary' : 'rules' };
+    }).filter(function (w) { return w.hangul; });
+
+    var hangul = words.map(function (w) { return w.hangul; }).join(' ');
+    var syllables = analyze(hangul);
+    return {
+      input: raw,
+      hangul: hangul,
+      roman: syllables.map(function (s) { return s.roman; }).join(''),
+      romanHyphen: syllables.map(function (s) { return s.roman; }).join('-'),
+      words: words,
+      syllables: syllables,
+      fromDictionary: words.length > 0 && words.every(function (w) { return w.source === 'dictionary'; })
+    };
+  }
+
+  /* -------------------------------------------------- native name ideas */
+  var NAME_IDEAS = [
+    {hangul:'하늘', meaning:'sky',            gender:'u'},
+    {hangul:'이슬', meaning:'morning dew',     gender:'f'},
+    {hangul:'별',   meaning:'star',           gender:'u'},
+    {hangul:'봄',   meaning:'spring',         gender:'f'},
+    {hangul:'솔',   meaning:'pine tree',      gender:'u'},
+    {hangul:'달',   meaning:'moon',           gender:'u'},
+    {hangul:'빛',   meaning:'light',          gender:'u'},
+    {hangul:'새롬', meaning:'new beginning',   gender:'f'},
+    {hangul:'아름', meaning:'beautiful',       gender:'f'},
+    {hangul:'가람', meaning:'river',           gender:'u'},
+    {hangul:'다온', meaning:'all good things come', gender:'u'},
+    {hangul:'나래', meaning:'wings',           gender:'f'},
+    {hangul:'미르', meaning:'dragon',          gender:'u'},
+    {hangul:'보라', meaning:'violet',          gender:'f'},
+    {hangul:'수아', meaning:'water grace',     gender:'f'},
+    {hangul:'지안', meaning:'peace of mind',   gender:'f'},
+    {hangul:'하린', meaning:'summer jade',     gender:'f'},
+    {hangul:'서윤', meaning:'bright grace',    gender:'f'},
+    {hangul:'민준', meaning:'clever and tall', gender:'m'},
+    {hangul:'도윤', meaning:'path of grace',   gender:'m'},
+    {hangul:'지우', meaning:'wisdom that helps', gender:'u'},
+    {hangul:'예준', meaning:'beautiful and tall', gender:'m'},
+    {hangul:'수빈', meaning:'excellence shining', gender:'u'},
+    {hangul:'유진', meaning:'flowing truth',   gender:'u'},
+    {hangul:'은서', meaning:'silver brightness', gender:'f'},
+    {hangul:'채원', meaning:'colorful origin', gender:'f'},
+    {hangul:'다은', meaning:'all grace',       gender:'f'},
+    {hangul:'소율', meaning:'pine rhythm',     gender:'f'},
+    {hangul:'하윤', meaning:'summer shine',    gender:'f'},
+    {hangul:'시우', meaning:'poem of rain',    gender:'m'},
+    {hangul:'지호', meaning:'wise as a tiger', gender:'m'},
+    {hangul:'준서', meaning:'handsome and bright', gender:'m'},
+    {hangul:'건우', meaning:'build the rain',  gender:'m'},
+    {hangul:'현우', meaning:'deep rain',       gender:'m'},
+    {hangul:'우진', meaning:'rain pearl',      gender:'m'},
+    {hangul:'선우', meaning:'good rain',       gender:'m'},
+    {hangul:'태윤', meaning:'great shine',     gender:'m'},
+    {hangul:'은호', meaning:'silver lake',     gender:'m'},
+    {hangul:'규민', meaning:'standard people', gender:'m'},
+    {hangul:'성민', meaning:'star of people',  gender:'m'},
+    {hangul:'재원', meaning:'talent origin',   gender:'m'},
+    {hangul:'서아', meaning:'bright child',    gender:'f'},
+    {hangul:'지아', meaning:'wise child',      gender:'f'},
+    {hangul:'하준', meaning:'summer tall',     gender:'m'},
+    {hangul:'시안', meaning:'poem of peace',   gender:'m'},
+    {hangul:'로운', meaning:'warm path',       gender:'m'},
+    {hangul:'하온', meaning:'summer warmth',   gender:'f'},
+    {hangul:'나윤', meaning:'my own shine',    gender:'f'},
+    {hangul:'채린', meaning:'colorful forest', gender:'f'},
+    {hangul:'소민', meaning:'small people',    gender:'f'},
+    {hangul:'예린', meaning:'beautiful forest',gender:'f'},
+    {hangul:'세린', meaning:'world forest',    gender:'f'},
+    {hangul:'다인', meaning:'all human',       gender:'f'},
+    {hangul:'가은', meaning:'center of grace', gender:'f'},
+    {hangul:'유나', meaning:'flowing me',      gender:'f'},
+    {hangul:'아린', meaning:'elegant forest',  gender:'f'},
+    {hangul:'세은', meaning:'world grace',     gender:'f'},
+    {hangul:'하은', meaning:'summer grace',    gender:'f'},
+    {hangul:'시은', meaning:'poem of grace',   gender:'f'},
+    {hangul:'서준', meaning:'bright and tall', gender:'m'},
+    {hangul:'민서', meaning:'people of brightness', gender:'u'},
+    {hangul:'지민', meaning:'wise people',     gender:'u'},
+    {hangul:'은유', meaning:'silver flow',     gender:'f'},
+    {hangul:'도연', meaning:'path of lotus',   gender:'f'},
+    {hangul:'하연', meaning:'summer lotus',    gender:'f'},
+    {hangul:'지율', meaning:'wise rhythm',     gender:'u'},
+    {hangul:'태오', meaning:'great earth',     gender:'m'},
+    {hangul:'이안', meaning:'this peace',      gender:'m'},
+    {hangul:'노아', meaning:'song of “ah”',    gender:'u'},
+    {hangul:'한별', meaning:'one star',        gender:'u'},
+    {hangul:'가온', meaning:'center of all',   gender:'u'},
+    {hangul:'하루', meaning:'one day',         gender:'u'},
+    {hangul:'노을', meaning:'sunset glow',     gender:'f'},
+    {hangul:'여름', meaning:'summer',          gender:'f'},
+    {hangul:'겨울', meaning:'winter',          gender:'u'},
+    {hangul:'아침', meaning:'morning',         gender:'u'},
+    {hangul:'바다', meaning:'sea',             gender:'u'},
+    {hangul:'구름', meaning:'cloud',           gender:'u'},
+    {hangul:'마루', meaning:'mountain summit', gender:'m'},
+    {hangul:'새벽', meaning:'dawn',           gender:'f'},
+    {hangul:'하나', meaning:'one · first',     gender:'f'},
+    {hangul:'햇살', meaning:'sunlight',        gender:'f'},
+    {hangul:'해솔', meaning:'sun and pine',    gender:'u'},
+    {hangul:'한결', meaning:'steadfast',       gender:'m'},
+    {hangul:'가을', meaning:'autumn',          gender:'f'},
+    {hangul:'단비', meaning:'welcome rain',    gender:'f'},
+    {hangul:'슬기', meaning:'wisdom',          gender:'u'},
+    {hangul:'보람', meaning:'fulfilling',      gender:'u'}
+  ];
+
+  function suggestNames(hangul, limit) {
+    limit = limit || 3;
+    var target = String(hangul || '').replace(/\s+/g, '');
+    var tSyl = analyze(target);
+    var scored = NAME_IDEAS.map(function (n) {
+      var s = analyze(n.hangul);
+      var score = 0;
+      for (var a = 0; a < s.length; a++) {
+        for (var b = 0; b < tSyl.length; b++) {
+          if (s[a].onset.jamo === tSyl[b].onset.jamo) score += (a === b ? 4 : 1.6);
+          if (s[a].vowel.jamo === tSyl[b].vowel.jamo) score += (a === b ? 2.4 : 0.8);
+          if (s[a].coda.jamo && s[a].coda.jamo === tSyl[b].coda.jamo) score += 0.6;
+        }
+      }
+      if (s.length && tSyl.length && s[0].onset.jamo === tSyl[0].onset.jamo) score += 2;
+      if (s.length === 2) score += 1;
+      if (s.length === tSyl.length) score += 0.8;
+      return { hangul: n.hangul, meaning: n.meaning, gender: n.gender, roman: romanize(n.hangul), score: score };
+    });
+    scored.sort(function (a, b) { return b.score - a.score || a.hangul.localeCompare(b.hangul); });
+    var seen = {}, out = [];
+    for (var i = 0; i < scored.length && out.length < limit; i++) {
+      if (seen[scored[i].hangul]) continue;
+      if (scored[i].hangul === target) continue;
+      seen[scored[i].hangul] = 1;
+      out.push(scored[i]);
+    }
+    return out;
+  }
+
+  var API = {
+    ONSET_LIST: ONSET_LIST, VOWEL_LIST: VOWEL_LIST, CODA_LIST: CODA_LIST,
+    isHangulSyllable: isHangulSyllable,
+    compose: compose, decompose: decompose,
+    romanize: romanize, romanizeSyllable: romanizeSyllable,
+    englishWordToHangul: englishWordToHangul,
+    transcribe: transcribe, analyze: analyze,
+    meaningOf: meaningOf,
+    suggestNames: suggestNames,
+    DICTIONARY: DICTIONARY, MEANINGS: MEANINGS, NAME_IDEAS: NAME_IDEAS
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+  if (root) root.KH = API;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+</script>
+
+<script id="kh-ui">
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var canvas = $('card');
+  var ctx = canvas.getContext('2d');
+  var W = 1080, H = 1350;
+
+  var THEMES = {
+    neon:    { label: 'Neon Seoul',      kr: '네온 서울', ink: '#ffffff', ink2: '#c3c9ff', accent: '#ff3ea5', accent2: '#22d3ee', faint: 'rgba(255,255,255,.34)' },
+    hanok:   { label: 'Hanok Cream',     kr: '한옥 크림', ink: '#3b2c20', ink2: '#7a6350', accent: '#b3763a', accent2: '#8a5a2b', faint: 'rgba(59,44,32,.34)' },
+    blossom: { label: 'Cherry Blossom',  kr: '벚꽃',     ink: '#7a2846', ink2: '#a26078', accent: '#e2648b', accent2: '#f0a8c0', faint: 'rgba(122,40,70,.30)' },
+    minhwa:  { label: 'Minhwa Black',    kr: '민화 블랙', ink: '#f5e6c3', ink2: '#c9b08a', accent: '#d8b56a', accent2: '#b8432f', faint: 'rgba(245,230,195,.30)' }
+  };
+
+  var state = { theme: 'neon', data: null };
+  var FONT = '"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Nanum Gothic",sans-serif';
+  var LATIN = '"Inter","Helvetica Neue",Arial,sans-serif';
+
+  /* ---------------------------------------------------------- primitives */
+  function rr(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function spaced(text, cx, y, spacing, align) {
+    var chars = String(text).split('');
+    var widths = chars.map(function (c) { return ctx.measureText(c).width; });
+    var total = widths.reduce(function (a, b) { return a + b; }, 0) + spacing * (chars.length - 1);
+    var x = align === 'center' ? cx - total / 2 : cx;
+    ctx.textAlign = 'left';
+    chars.forEach(function (c, i) { ctx.fillText(c, x, y); x += widths[i] + spacing; });
+    return total;
+  }
+  function fitFont(text, maxWidth, start, min, weight) {
+    for (var s = start; s >= min; s -= 2) {
+      ctx.font = weight + ' ' + s + 'px ' + FONT;
+      if (ctx.measureText(text).width <= maxWidth) return s;
+    }
+    return min;
+  }
+  function seedRand(seed) {
+    var s = 0;
+    for (var i = 0; i < seed.length; i++) s = (s * 31 + seed.charCodeAt(i)) % 100000;
+    return function () { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; };
+  }
+
+  /* -------------------------------------------------------------- themes */
+  function bgNeon() {
+    var g = ctx.createLinearGradient(0, 0, W * 0.4, H);
+    g.addColorStop(0, '#080a18');
+    g.addColorStop(0.55, '#140a2e');
+    g.addColorStop(1, '#1d0b3f');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    var glow = ctx.createRadialGradient(120, 120, 10, 120, 120, 620);
+    glow.addColorStop(0, 'rgba(255,62,165,.42)'); glow.addColorStop(1, 'rgba(255,62,165,0)');
+    ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+    var glow2 = ctx.createRadialGradient(W - 80, 240, 10, W - 80, 240, 560);
+    glow2.addColorStop(0, 'rgba(34,211,238,.34)'); glow2.addColorStop(1, 'rgba(34,211,238,0)');
+    ctx.fillStyle = glow2; ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = 'rgba(160,170,255,.10)'; ctx.lineWidth = 1;
+    for (var x = 0; x <= W; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+    for (var y = 0; y <= H; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+    /* skyline */
+    var rnd = seedRand('seoul');
+    var base = H - 70;
+    ctx.fillStyle = 'rgba(6,8,20,.92)';
+    var bx = -20;
+    while (bx < W + 20) {
+      var bw = 50 + Math.floor(rnd() * 60);
+      var bh = 70 + Math.floor(rnd() * 190);
+      ctx.fillRect(bx, base - bh, bw, bh + 70);
+      ctx.fillStyle = 'rgba(255,62,165,.55)';
+      for (var wy = base - bh + 18; wy < base - 12; wy += 26) {
+        for (var wx = bx + 12; wx < bx + bw - 10; wx += 22) {
+          if (rnd() > 0.72) ctx.fillRect(wx, wy, 7, 11);
+        }
+      }
+      ctx.fillStyle = 'rgba(6,8,20,.92)';
+      bx += bw + 14;
+    }
+    ctx.fillStyle = '#080a18'; ctx.fillRect(0, H - 70, W, 70);
+  }
+  function bgHanok() {
+    ctx.fillStyle = '#f9f2e4'; ctx.fillRect(0, 0, W, H);
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(224,203,168,.35)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    /* lattice */
+    ctx.strokeStyle = 'rgba(179,118,58,.16)'; ctx.lineWidth = 2;
+    for (var x = 80; x < W - 40; x += 92) { ctx.beginPath(); ctx.moveTo(x, 300); ctx.lineTo(x, 1010); ctx.stroke(); }
+    for (var y = 300; y < 1010; y += 92) { ctx.beginPath(); ctx.moveTo(80, y); ctx.lineTo(W - 40, y); ctx.stroke(); }
+    ctx.strokeStyle = 'rgba(179,118,58,.22)';
+    ctx.strokeRect(80, 300, W - 120, 710);
+    /* hanok roof */
+    ctx.fillStyle = '#4a382a';
+    ctx.beginPath();
+    ctx.moveTo(-40, 210);
+    ctx.quadraticCurveTo(W * 0.5, 40, W + 40, 210);
+    ctx.lineTo(W + 40, 250);
+    ctx.quadraticCurveTo(W * 0.5, 90, -40, 250);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#6b5140';
+    ctx.fillRect(-40, 250, W + 80, 16);
+    /* paper flecks */
+    var rnd = seedRand('hanok');
+    for (var i = 0; i < 260; i++) {
+      ctx.fillStyle = 'rgba(120,95,65,' + (0.02 + rnd() * 0.05).toFixed(3) + ')';
+      ctx.fillRect(rnd() * W, rnd() * H, 2 + rnd() * 3, 2 + rnd() * 3);
+    }
+  }
+  function bgBlossom() {
+    var g = ctx.createLinearGradient(0, 0, W * 0.2, H);
+    g.addColorStop(0, '#fff5f8'); g.addColorStop(0.5, '#ffe8f0'); g.addColorStop(1, '#ffd8e6');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    /* branch */
+    ctx.strokeStyle = 'rgba(150,95,110,.30)'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-40, 210); ctx.bezierCurveTo(260, 300, 420, 180, 700, 250); ctx.stroke();
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(560, 228); ctx.bezierCurveTo(620, 150, 760, 120, 860, 96); ctx.stroke();
+    var rnd = seedRand('blossom');
+    function petal(cx, cy, r, rot, alpha) {
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
+      ctx.fillStyle = 'rgba(255,255,255,' + alpha + ')';
+      for (var k = 0; k < 5; k++) {
+        ctx.beginPath();
+        ctx.ellipse(0, -r * 0.62, r * 0.40, r * 0.66, (k * Math.PI * 2) / 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = 'rgba(240,150,180,' + (alpha * 0.9) + ')';
+      ctx.beginPath(); ctx.arc(0, 0, r * 0.2, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+    for (var i = 0; i < 26; i++) {
+      var cx = rnd() * W, cy = rnd() * H;
+      if (cy > 780 && cy < 1120) continue;
+      petal(cx, cy, 16 + rnd() * 26, rnd() * 6.28, 0.26 + rnd() * 0.5);
+    }
+    /* falling petals */
+    for (var j = 0; j < 26; j++) {
+      var px = rnd() * W, py = 900 + rnd() * 380;
+      ctx.save(); ctx.translate(px, py); ctx.rotate(rnd() * 6.28);
+      ctx.fillStyle = 'rgba(226,100,139,' + (0.15 + rnd() * 0.35).toFixed(3) + ')';
+      ctx.beginPath(); ctx.ellipse(0, 0, 9 + rnd() * 8, 4 + rnd() * 4, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+  }
+  function bgMinhwa() {
+    ctx.fillStyle = '#0b0908'; ctx.fillRect(0, 0, W, H);
+    var g = ctx.createRadialGradient(W * 0.5, 420, 40, W * 0.5, 420, 720);
+    g.addColorStop(0, 'rgba(80,55,30,.55)'); g.addColorStop(1, 'rgba(11,9,8,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    /* sun */
+    ctx.fillStyle = 'rgba(184,67,47,.85)';
+    ctx.beginPath(); ctx.arc(W - 190, 250, 92, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(216,181,106,.45)'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(W - 190, 250, 112, 0, Math.PI * 2); ctx.stroke();
+    /* brush clouds */
+    ctx.strokeStyle = 'rgba(216,181,106,.55)'; ctx.lineCap = 'round';
+    function cloud(cx, cy, s, w) {
+      ctx.lineWidth = w;
+      ctx.beginPath();
+      ctx.moveTo(cx - 100 * s, cy);
+      ctx.bezierCurveTo(cx - 60 * s, cy - 52 * s, cx + 10 * s, cy - 46 * s, cx + 30 * s, cy - 8 * s);
+      ctx.bezierCurveTo(cx + 70 * s, cy - 20 * s, cx + 104 * s, cy + 6 * s, cx + 88 * s, cy + 30 * s);
+      ctx.bezierCurveTo(cx + 40 * s, cy + 40 * s, cx - 60 * s, cy + 34 * s, cx - 100 * s, cy);
+      ctx.stroke();
+    }
+    cloud(250, 300, 1.1, 9);
+    cloud(W - 260, 620, 0.8, 7);
+    cloud(240, 980, 0.9, 8);
+    /* tiger stripes hint */
+    ctx.strokeStyle = 'rgba(216,181,106,.32)'; ctx.lineWidth = 12;
+    for (var i = 0; i < 4; i++) {
+      ctx.beginPath();
+      ctx.moveTo(60 + i * 26, H - 120 - i * 18);
+      ctx.quadraticCurveTo(150 + i * 30, H - 210 - i * 16, 250 + i * 24, H - 150 - i * 10);
+      ctx.stroke();
+    }
+    var rnd = seedRand('minhwa');
+    for (var k = 0; k < 400; k++) {
+      ctx.fillStyle = 'rgba(216,181,106,' + (rnd() * 0.05).toFixed(3) + ')';
+      ctx.fillRect(rnd() * W, rnd() * H, 2, 2);
+    }
+  }
+
+  /* ----------------------------------------------------------- the card */
+  function drawCard() {
+    var d = state.data;
+    var t = THEMES[state.theme];
+    if (state.theme === 'neon') bgNeon();
+    else if (state.theme === 'hanok') bgHanok();
+    else if (state.theme === 'blossom') bgBlossom();
+    else bgMinhwa();
+
+    ctx.textBaseline = 'alphabetic';
+
+    /* top label */
+    ctx.fillStyle = t.accent;
+    ctx.font = '800 26px ' + LATIN;
+    spaced('KOREAN NAME CARD', W / 2, 120, 9, 'center');
+    ctx.fillStyle = t.faint;
+    ctx.font = '700 22px ' + FONT;
+    spaced(t.kr + ' · ' + t.label.toUpperCase(), W / 2, 160, 4, 'center');
+
+    /* name */
+    var hangul = d && d.hangul ? d.hangul : '한글';
+    var size = fitFont(hangul, W - 150, 300, 96, '900');
+    ctx.save();
+    if (state.theme === 'neon') {
+      ctx.shadowColor = 'rgba(255,62,165,.85)'; ctx.shadowBlur = 44;
+      ctx.fillStyle = t.ink;
+      ctx.font = '900 ' + size + 'px ' + FONT;
+      ctx.textAlign = 'center';
+      ctx.fillText(hangul, W / 2, 690);
+      ctx.shadowBlur = 0;
+    }
+    if (state.theme === 'minhwa') {
+      ctx.shadowColor = 'rgba(216,181,106,.55)'; ctx.shadowBlur = 26;
+    }
+    ctx.fillStyle = t.ink;
+    ctx.font = '900 ' + size + 'px ' + FONT;
+    ctx.textAlign = 'center';
+    ctx.fillText(hangul, W / 2, 690);
+    ctx.restore();
+
+    /* romanization */
+    var roman = d && d.romanHyphen ? d.romanHyphen.replace(/-/g, ' · ') : 'han · geul';
+    ctx.fillStyle = t.accent;
+    ctx.font = '800 40px ' + LATIN;
+    spaced(roman.toUpperCase(), W / 2, 790, 3, 'center');
+
+    /* divider */
+    var grad = ctx.createLinearGradient(W / 2 - 220, 0, W / 2 + 220, 0);
+    grad.addColorStop(0, 'rgba(0,0,0,0)'); grad.addColorStop(0.5, t.accent); grad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.strokeStyle = grad; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(W / 2 - 220, 856); ctx.lineTo(W / 2 + 220, 856); ctx.stroke();
+
+    /* syllable chips */
+    var syl = (d && d.syllables ? d.syllables : []).slice(0, 4);
+    if (syl.length) {
+      ctx.font = '900 54px ' + FONT;
+      var chipW = syl.map(function (s) { return Math.max(150, ctx.measureText(s.char).width + 96); });
+      var gap = 18;
+      var totalW = chipW.reduce(function (a, b) { return a + b; }, 0) + gap * (syl.length - 1);
+      var maxW = W - 120;
+      if (totalW > maxW) {
+        var k = maxW / totalW;
+        chipW = chipW.map(function (w) { return w * k; });
+        gap = gap * k;
+        totalW = maxW;
+      }
+      var x = (W - totalW) / 2;
+      syl.forEach(function (s, i) {
+        var cw = chipW[i];
+        ctx.fillStyle = state.theme === 'neon' ? 'rgba(255,255,255,.07)' : 'rgba(0,0,0,.04)';
+        rr(x, 900, cw, 132, 20); ctx.fill();
+        ctx.strokeStyle = state.theme === 'neon' ? 'rgba(255,255,255,.16)' : 'rgba(0,0,0,.10)';
+        ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = t.ink;
+        ctx.font = '900 ' + Math.round(54 * (cw / 150)) + 'px ' + FONT;
+        ctx.textAlign = 'center';
+        ctx.fillText(s.char, x + cw / 2, 972);
+        ctx.fillStyle = t.accent;
+        ctx.font = '800 22px ' + LATIN;
+        ctx.textAlign = 'center';
+        ctx.fillText(s.roman.toUpperCase(), x + cw / 2, 1008);
+        x += cw + gap;
+      });
+    }
+
+    /* meaning line */
+    var meaningLine = (d && d.syllables ? d.syllables.slice(0, 4).map(function (s) { return s.meaning.short; }).join('  ·  ') : '');
+    if (meaningLine) {
+      ctx.fillStyle = t.ink2;
+      ctx.font = '600 26px ' + FONT;
+      ctx.textAlign = 'center';
+      ctx.fillText(meaningLine, W / 2, 1104);
+    }
+
+    /* footer */
+    ctx.fillStyle = t.faint;
+    ctx.font = '700 21px ' + LATIN;
+    spaced('HANGUL-NAME.MONEYCALC  ·  FREE NAME CARD MAKER', W / 2, 1250, 3, 'center');
+    ctx.fillStyle = t.accent;
+    ctx.font = '800 22px ' + LATIN;
+    spaced('#MYNAMEINKOREAN', W / 2, 1290, 5, 'center');
+
+    /* seal */
+    if (state.theme === 'hanok' || state.theme === 'minhwa') {
+      ctx.fillStyle = '#b8432f';
+      rr(86, 1146, 88, 88, 14); ctx.fill();
+      ctx.fillStyle = '#fff5f0';
+      ctx.font = '900 50px ' + FONT;
+      ctx.textAlign = 'center';
+      ctx.fillText('한', 130, 1208);
+    }
+  }
+
+  /* -------------------------------------------------- page text updates */
+  function renderBreakdown(d) {
+    var grid = $('sylgrid');
+    if (!d || !d.syllables.length) {
+      grid.innerHTML = '<p class="sub">Type a name to see the syllables.</p>';
+      return;
+    }
+    grid.innerHTML = d.syllables.map(function (s) {
+      return '<div class="syl">' +
+        '<div class="big">' + s.char + '</div>' +
+        '<div class="rom">' + s.roman + '</div>' +
+        '<dl>' +
+          '<dt>Initial</dt><dd><code>' + (s.onset.jamo || 'ㅇ') + '</code> ' + s.onset.name + ' · ' + s.onset.sound + '</dd>' +
+          '<dt>Vowel</dt><dd><code>' + s.vowel.jamo + '</code> ' + s.vowel.name + ' · ' + s.vowel.sound + '</dd>' +
+          '<dt>Final</dt><dd>' + (s.coda.jamo ? '<code>' + s.coda.jamo + '</code> ' + s.coda.name + ' · ' + s.coda.sound : 'none') + '</dd>' +
+        '</dl>' +
+        '<p class="mean">' + s.meaning.long + '</p>' +
+      '</div>';
+    }).join('');
+  }
+
+  function renderIdeas(d) {
+    var box = $('ideas');
+    var list = window.KH.suggestNames(d && d.hangul ? d.hangul : '한글', 3);
+    box.innerHTML = list.map(function (n) {
+      return '<div class="idea">' +
+        '<div class="han">' + n.hangul + '</div>' +
+        '<div class="rom">' + n.roman + '</div>' +
+        '<p>' + n.meaning + '</p>' +
+        '<button class="btn btn-ghost" type="button" data-name="' + n.hangul + '">Make a card with ' + n.hangul + '</button>' +
+      '</div>';
+    }).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('button[data-name]'), function (b) {
+      b.addEventListener('click', function () {
+        $('name').value = b.getAttribute('data-name');
+        update();
+        $('builder').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  }
+
+  function update() {
+    var raw = $('name').value;
+    var d = window.KH.transcribe(raw);
+    state.data = d;
+    drawCard();
+    renderBreakdown(d);
+    renderIdeas(d);
+    $('readline').innerHTML = d.hangul
+      ? 'Reads as <b>' + (d.romanHyphen || d.roman) + '</b> · ' + d.syllables.length + ' syllable' + (d.syllables.length === 1 ? '' : 's') + (d.fromDictionary ? ' · standard spelling' : '')
+      : 'Type a name with English letters.';
+    canvas.setAttribute('aria-label', d.hangul ? 'Korean name card for ' + (d.input || '') + ' — ' + d.hangul : 'Korean name card preview');
+  }
+
+  /* ------------------------------------------------------------- actions */
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.remove('on'); }, 2000);
+  }
+  function fileName() {
+    var r = (state.data && state.data.roman) || 'korean-name';
+    return 'korean-name-card-' + r.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.png';
+  }
+  $('download').addEventListener('click', function () {
+    canvas.toBlob(function (blob) {
+      if (!blob) { toast('Could not create the image — try another browser.'); return; }
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = fileName();
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1200);
+      toast('Saved ' + fileName());
+    }, 'image/png', 1.0);
+  });
+  $('share').addEventListener('click', function () {
+    var d = state.data || {};
+    var text = 'My name in Korean: ' + (d.hangul || '') + ' (' + (d.roman || '') + ') — free name card maker:';
+    var url = location.href.split('#')[0];
+    window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url), '_blank', 'noopener');
+  });
+  $('copy').addEventListener('click', function () {
+    var url = location.href.split('#')[0];
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { toast('Link copied'); }, function () { toast(url); });
+    } else { toast(url); }
+  });
+  var RANDOM = ['Sophie', 'Minho', 'Jasmine', 'Lucas', 'Yuna', 'Noah', 'Chloe', 'Ethan', 'Isla', 'Jungkook', 'Amara', 'Kai', 'Elena', 'Marcus', 'Haneul'];
+  $('random').addEventListener('click', function () {
+    var pick = RANDOM[Math.floor(Math.random() * RANDOM.length)];
+    $('name').value = pick;
+    var t = ['neon', 'hanok', 'blossom', 'minhwa'][Math.floor(Math.random() * 4)];
+    state.theme = t;
+    Array.prototype.forEach.call(document.querySelectorAll('.theme'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-theme') === t ? 'true' : 'false');
+    });
+    update();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.theme'), function (b) {
+    b.addEventListener('click', function () {
+      state.theme = b.getAttribute('data-theme');
+      Array.prototype.forEach.call(document.querySelectorAll('.theme'), function (o) {
+        o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
+      });
+      drawCard();
+    });
+  });
+
+  var debounce = null;
+  $('name').addEventListener('input', function () {
+    clearTimeout(debounce);
+    debounce = setTimeout(update, 140);
+  });
+
+  /* first paint — wait a tick so webfonts settle */
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(update);
+  }
+  update();
+})();
+</script>
+</body>
+</html>
