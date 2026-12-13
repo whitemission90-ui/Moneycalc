@@ -1,9 +1,23 @@
-# 머니탭 계산기 (moneycalc)
+# 머니탭 계산기 (Moneycalc)
 
 한국 연봉 실수령액 · 프리랜서 3.3% 원천징수 · 미국주식 양도세·배당세를 한 페이지에서 계산하는 무료 웹 계산기입니다.
 
-- 사이트: https://whitemission90-ui.github.io/moneycalc/
+- 사이트: https://whitemission90-ui.github.io/Moneycalc/
+- 검색엔진 색인: [sitemap.xml](https://whitemission90-ui.github.io/Moneycalc/sitemap.xml) · [robots.txt](https://whitemission90-ui.github.io/Moneycalc/robots.txt)
 - 모든 계산은 방문자 브라우저 안에서만 처리되며 서버·회원가입·로그인이 없습니다.
 - 계산 결과는 참고용 추정치이며 법적 효력이나 세무 자문이 아닙니다.
+- 수익화: 쿠팡 파트너스 제휴 배너(아래 파일 목록의 `index.html` 제휴 영역). 제휴 고지 문구는 페이지 하단에 표시됩니다.
 
-파일: `index.html`(계산기 본체) · `privacy.html`(개인정보처리방침) · `og-image.png`(공유 미리보기 1200×630)
+## 파일
+
+| 파일 | 설명 |
+| --- | --- |
+| `index.html` | 계산기 본체(연봉 실수령액·프리랜서 3.3%·미국주식 세금) + 쿠팡 파트너스 제휴 배너 + 구조화 데이터(WebApplication·FAQPage) |
+| `privacy.html` | 개인정보처리방침(계산값 미전송, 광고·제휴 쿠키 안내) |
+| `og-image.png` | 공유 미리보기 이미지 1200×630 |
+| `sitemap.xml` | 검색엔진 색인용 사이트맵 |
+| `robots.txt` | 크롤러 허용 규칙 + 사이트맵 위치 |
+
+## 배포
+
+GitHub Pages(브랜치 `main`, 루트)로 배포됩니다. `main`에 푸시하면 1~2분 안에 반영됩니다.
