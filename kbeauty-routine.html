@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-Beauty Routine Builder — AM/PM Routine for Your Skin Type (Free)</title>
+<meta name="description" content="Pick your skin type, concern and budget and get a Korean skincare routine for morning and night — plus the ingredient combos to avoid and a 1080×1350 routine card you can save. Free, no sign-up.">
+<meta name="keywords" content="k-beauty routine, korean skincare routine, skincare routine builder, olive young shopping, korean sunscreen, niacinamide, retinol routine, skincare ingredients to avoid, korean skincare for oily skin">
+<meta name="author" content="Moneycalc Studio">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://whitemission90-ui.github.io/Moneycalc/kbeauty-routine.html">
+<meta name="theme-color" content="#1f3b32">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Moneycalc Studio">
+<meta property="og:title" content="K-Beauty Routine Builder — your AM/PM Korean skincare routine">
+<meta property="og:description" content="Skin type × concern × budget → a 4-5 step K-beauty routine, the ingredient pairings to avoid, and a routine card you can save to your phone. Free.">
+<meta property="og:url" content="https://whitemission90-ui.github.io/Moneycalc/kbeauty-routine.html">
+<meta property="og:image" content="https://whitemission90-ui.github.io/Moneycalc/kbeauty-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="K-Beauty Routine Builder — AM/PM routine in one tap">
+<meta name="twitter:description" content="Skin type, concern, budget → a Korean skincare routine with the ingredients that clash and a saveable routine card.">
+<meta name="twitter:image" content="https://whitemission90-ui.github.io/Moneycalc/kbeauty-og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231f3b32'/%3E%3Ctext x='32' y='45' font-size='30' text-anchor='middle' fill='%23f6d9c9' font-family='sans-serif'%3E%EC%B1%85%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "K-Beauty Routine Builder",
+      "url": "https://whitemission90-ui.github.io/Moneycalc/kbeauty-routine.html",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "All",
+      "inLanguage": "en",
+      "browserRequirements": "Any modern browser with HTML5 canvas",
+      "description": "Builds a Korean skincare routine (morning and evening, 4-5 steps) from skin type, main concern and budget, lists the active-ingredient combinations to avoid, explains key ingredients, and generates a downloadable 1080x1350 PNG routine card.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "AM/PM routine for oily, dry, combination and sensitive skin",
+        "Routes for acne, barrier repair, dark spots, pores and anti-aging",
+        "Ingredient conflict warnings (retinol, AHA/BHA, vitamin C, benzoyl peroxide)",
+        "Korean label decoder (사용기한, 까지, 제조, 기능성화장품)",
+        "1080x1350 PNG routine card download",
+        "Budget and mid-range shopping lists with price bands"
+      ],
+      "publisher": { "@type": "Organization", "name": "Moneycalc Studio" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What order do you apply Korean skincare in?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Thinnest to thickest: cleanser, toner, treatment essence or serum, moisturiser, sunscreen in the morning. At night, oil cleanse first if you wore sunscreen or make-up, then a water cleanser, your active, a hydrating layer and a cream. Actives go on clean, dry skin before hydrating layers." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use retinol and vitamin C together?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Better to separate them: vitamin C in the morning, retinol at night. They work at different pH levels, so layering them in one go can reduce how well each works, and both can irritate. A rising number of modern formulas combine them, but AM/PM is the safe default." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is vitamin C with niacinamide bad?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. That warning comes from a 1960s laboratory experiment at high heat, not from modern cosmetic formulas. They are routinely formulated together and are fine for most skin." }
+        },
+        {
+          "@type": "Question",
+          "name": "What does 까지 mean on a Korean cosmetic label?",
+          "acceptedAnswer": { "@type": "Answer", "text": "까지 means 'until'. A date printed as 2027.05.03까지 is the use-by date, so the product is good until 3 May 2027 unopened. 제조 or 제조연월일 is the manufacture date — you have to add the shelf life yourself." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need 10 steps?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No, and most Korean dermatologists do not use ten. Four to five steps done consistently — cleanse, hydrate, one active if you need it, moisturise, sunscreen — cover nearly everything. Ten steps is a shopping list, not a requirement." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --ink:#1c2420; --ink2:#41504a; --muted:#78857e;
+  --cream:#fbf7f0; --cream2:#f4ece0; --card:#ffffff;
+  --sage:#1f3b32; --sage2:#2f5748; --sage-l:#e3ece6; --sage-xl:#eef4ef;
+  --blush:#f3d5c4; --blush-l:#fbeae0; --rose:#b4552f; --rose-l:#fbeee8;
+  --gold:#c99a3f; --gold-l:#f8eed6;
+  --line:#e7ded0;
+  --shadow:0 10px 30px rgba(28,36,32,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--cream);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--sage2)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.kicker{font:600 11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--rose)}
+h1,h2,h3,h4{margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.06;font-weight:800}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.18;font-weight:800}
+h3{font-size:17px;font-weight:700}
+p{margin:0 0 12px}
+
+/* ---------- hero ---------- */
+header.hero{background:
+  radial-gradient(1000px 420px at 88% -12%, #3c6b58 0%, rgba(60,107,88,0) 62%),
+  linear-gradient(180deg,#1b332b 0%, #24443a 62%, #2b4d41 100%);
+  color:#f7f2e8;padding:26px 0 0;position:relative;overflow:hidden}
+header.hero:after{content:"";position:absolute;right:-70px;top:-40px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle at 40% 40%,rgba(243,213,196,.28),rgba(243,213,196,0) 70%)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;font:600 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#c6d6cc;position:relative;z-index:2}
+.topbar a{color:#c6d6cc;text-decoration:none}
+.topbar a:hover{color:#fff}
+.hero h1{max-width:15ch;margin:26px 0 0;position:relative;z-index:2}
+.hero h1 em{font-style:normal;color:var(--blush)}
+.hero .lede{max-width:56ch;color:#d7e2d9;margin-top:14px;font-size:17px;position:relative;z-index:2}
+.hero .facts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px;position:relative;z-index:2}
+.hero .facts span{border:1px solid rgba(247,242,232,.28);border-radius:999px;padding:6px 12px;font-size:12.5px;color:#e8efe6}
+
+/* ---------- builder ---------- */
+.builder{background:var(--card);border-radius:22px;box-shadow:var(--shadow);margin:-26px auto 0;position:relative;z-index:3;padding:22px 22px 24px;border:1px solid var(--line)}
+@media(min-width:900px){.builder{padding:28px 30px 30px}}
+.grp{margin-bottom:16px}
+.grp .glabel{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.glabel b{font-size:13px;letter-spacing:.02em}
+.glabel span{font-size:12px;color:var(--muted)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 14px;cursor:pointer;font-size:14px;font-weight:600;color:var(--ink2);transition:.14s;display:flex;flex-direction:column;gap:1px;text-align:left}
+.opt small{font-weight:500;font-size:11.5px;color:var(--muted);line-height:1.35}
+.opt:hover{border-color:#b9c9bf;background:var(--sage-xl)}
+.opt.on{border-color:var(--sage);background:var(--sage);color:#fff}
+.opt.on small{color:#cfe0d5}
+.opt:focus-visible{outline:3px solid #9cc2ae;outline-offset:2px}
+
+/* ---------- result ---------- */
+#result{margin-top:26px;display:none}
+#result.show{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.rhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.rhead .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.tag{font:600 11px/1 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;background:var(--sage-l);color:var(--sage2);border-radius:999px;padding:6px 10px}
+.tag.blush{background:var(--blush-l);color:#8c4222}
+.rhead h2{font-size:clamp(21px,2.6vw,28px)}
+.rhead p{color:var(--ink2);margin:4px 0 0;max-width:58ch}
+.rtools{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:11px;padding:11px 16px;font:700 14px/1 inherit;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.btn-a{background:var(--sage);color:#fff}
+.btn-a:hover{background:var(--sage2)}
+.btn-b{background:var(--cream2);color:var(--ink)}
+.btn-b:hover{background:#eadfcd}
+.rgrid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:880px){.rgrid{grid-template-columns:1.55fr 1fr}}
+.rtcol{display:flex;flex-direction:column;gap:14px}
+.blockcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 16px 8px}
+.blockcard > h3{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.blockcard .hint{font-size:12.5px;color:var(--muted);margin:-4px 0 10px}
+.step{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:10px 0;border-top:1px dashed var(--line)}
+.step:first-of-type{border-top:0}
+.step .n{width:26px;height:26px;border-radius:50%;background:var(--sage-l);color:var(--sage2);font:700 12px/26px inherit;text-align:center}
+.step h4{font-size:14.5px;font-weight:700;margin:1px 0 2px}
+.step .prod{font-size:14px;color:var(--ink);font-weight:600;margin-bottom:2px}
+.step .why{font-size:12.8px;color:var(--ink2);margin:0 0 3px}
+.step .tip{font-size:12px;color:var(--muted);margin:0;display:flex;gap:6px}
+.step .tip b{color:var(--rose);font-weight:700;white-space:nowrap}
+.ampm{display:inline-flex;background:var(--cream2);border-radius:9px;padding:3px;gap:2px;margin-bottom:12px}
+.ampm button{border:0;background:transparent;border-radius:7px;padding:7px 14px;font:700 13px/1 inherit;color:var(--muted);cursor:pointer}
+.ampm button.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.07)}
+.warn{display:flex;gap:10px;padding:11px 0;border-top:1px dashed var(--line)}
+.warn:first-of-type{border-top:0}
+.warn .ic{flex:0 0 24px;height:24px;border-radius:7px;background:var(--rose-l);color:var(--rose);font:800 14px/24px inherit;text-align:center}
+.warn .ic.ok{background:var(--sage-l);color:var(--sage2)}
+.warn h4{font-size:13.6px;margin:0 0 2px}
+.warn p{font-size:12.6px;margin:0;color:var(--ink2)}
+.warn .fix{font-size:12.2px;color:var(--sage2);font-weight:600;margin-top:3px}
+.ing{display:grid;grid-template-columns:1fr;gap:0}
+.ing .row{padding:10px 0;border-top:1px dashed var(--line)}
+.ing .row:first-child{border-top:0}
+.ing .nm{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ing .nm b{font-size:13.6px}
+.ing .nm span{font-size:11px;color:var(--muted);font-family:ui-monospace,monospace}
+.ing p{font-size:12.6px;margin:2px 0 0;color:var(--ink2)}
+.ing .lk{font-size:12px;color:var(--sage2);margin-top:2px}
+.ing .ct{font-size:11.8px;color:var(--rose);margin-top:2px}
+.shop{width:100%;border-collapse:collapse;font-size:13px}
+.shop th{text-align:left;font:700 10.5px/1.3 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0 0 6px;border-bottom:1px solid var(--line)}
+.shop td{padding:9px 0;border-bottom:1px dashed var(--line);vertical-align:top}
+.shop td.p{white-space:nowrap;font-weight:700;color:var(--sage2);text-align:right;padding-left:10px}
+.shop td small{display:block;color:var(--muted);font-size:11.5px;font-weight:400}
+.budgetnote{font-size:12.3px;color:var(--ink2);background:var(--gold-l);border-radius:10px;padding:10px 12px;margin:10px 0 6px}
+.avoid{font-size:12.6px;color:var(--ink2);background:var(--rose-l);border-radius:10px;padding:10px 12px;margin:8px 0 10px}
+.avoid b{color:var(--rose)}
+
+/* ---------- card preview ---------- */
+.preview{display:flex;flex-direction:column;gap:10px}
+.canvaswrap{background:var(--cream2);border-radius:14px;padding:10px;display:flex;justify-content:center}
+canvas{width:100%;max-width:360px;height:auto;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.12);display:block}
+.caphint{font-size:12px;color:var(--muted);text-align:center;margin:0}
+
+/* ---------- editorial ---------- */
+main{padding:44px 0 10px}
+.block{margin:0 0 44px}
+.block .sub{color:var(--ink2);max-width:70ch;margin:8px 0 18px}
+.cols{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:760px){.cols.c2{grid-template-columns:1fr 1fr}.cols.c3{grid-template-columns:repeat(3,1fr)}}
+.mini{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.mini h3{margin-bottom:6px}
+.mini p{font-size:13.4px;color:var(--ink2);margin:0 0 6px}
+.mini .n{font:800 11px/1 ui-monospace,monospace;color:var(--rose);letter-spacing:.1em;margin-bottom:8px}
+table.dec{width:100%;border-collapse:collapse;font-size:13.4px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table.dec th{background:var(--sage);color:#eef4e9;text-align:left;font:700 10.5px/1.3 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;padding:11px 12px}
+table.dec td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+table.dec td.kr{font-weight:700;white-space:nowrap;color:var(--sage2)}
+table.dec td.en{font-weight:600;white-space:nowrap}
+table.dec tr:nth-child(even) td{background:#fdfaf5}
+table.mx{width:100%;border-collapse:collapse;font-size:12.8px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table.mx th,table.mx td{padding:9px;border:1px solid #f0e8db;text-align:center}
+table.mx th{background:var(--sage-l);font-weight:700;font-size:12px}
+table.mx td:first-child{text-align:left;font-weight:700;white-space:nowrap}
+.ok{color:#22694c;font-weight:800}
+.no{color:#b4552f;font-weight:800}
+.maybe{color:#9a7a1e;font-weight:800}
+details.faq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0;margin-bottom:9px}
+details.faq summary{cursor:pointer;padding:14px 16px;font-weight:700;font-size:14.5px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary:after{content:"+";color:var(--muted);font-weight:800}
+details.faq[open] summary:after{content:"–"}
+details.faq p{padding:0 16px 14px;margin:0;font-size:13.6px;color:var(--ink2)}
+
+/* ---------- products ---------- */
+.products{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:800px){.products{grid-template-columns:1.2fr 1fr 1fr}}
+.product{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:inherit;transition:.15s;position:relative}
+.product:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#cfc3ae}
+.product .tag{align-self:flex-start;margin-bottom:10px}
+.product h3{font-size:16px;margin-bottom:6px}
+.product p{font-size:13.2px;color:var(--ink2);margin:0 0 14px;flex:1}
+.product .price{font:800 20px/1 inherit;color:var(--sage)}
+.product .go{font-size:13px;font-weight:700;color:var(--rose);margin-top:8px}
+.product.lead{background:linear-gradient(160deg,#1f3b32,#2c5145);color:#f7f2e8;border-color:#2c5145}
+.product.lead h3{color:#fff}
+.product.lead p{color:#d3e0d6}
+.product.lead .price{color:var(--blush)}
+.product.lead .go{color:#f6d9c9}
+.product.lead .tag{background:rgba(255,255,255,.14);color:#f4e7d8}
+.disclosure{font-size:12px;color:var(--muted);margin-top:12px}
+
+footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 40px;font-size:12.6px;color:var(--muted)}
+footer .links{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:12px}
+footer a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line)}
+footer a:hover{color:var(--sage2);border-color:var(--sage2)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:.22s;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media print{header.hero{background:#1f3b32 !important;-webkit-print-color-adjust:exact}.builder{box-shadow:none}main{display:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <a href="./">Moneycalc Studio</a>
+      <span>Free tool · No sign-up</span>
+    </div>
+    <p class="kicker" style="color:#f3d5c4;margin-top:22px">K-beauty · routine builder</p>
+    <h1>Your Korean skincare routine, <em>built in one tap.</em></h1>
+    <p class="lede">Four choices — skin type, the thing that bothers you, and your budget — and you get the morning and evening steps, the ingredient pairs that should never share a layer, and a routine card to keep on your phone.</p>
+    <div class="facts">
+      <span>4–5 steps per routine</span>
+      <span>Ingredient conflict check</span>
+      <span>Korean label words explained</span>
+      <span>1080×1350 card</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="builder" aria-label="Routine builder">
+    <div class="grp">
+      <div class="glabel"><b>1 · Your skin type</b><span>Pick the closest one — it can change with the season.</span></div>
+      <div class="opts" id="skinOpts" role="group" aria-label="Skin type">
+        <button class="opt" data-v="oily"><span>Oily</span><small>Shine by noon, visible pores</small></button>
+        <button class="opt on" data-v="combination"><span>Combination</span><small>Oily T-zone, drier cheeks</small></button>
+        <button class="opt" data-v="dry"><span>Dry</span><small>Tight, flaky, fine lines</small></button>
+        <button class="opt" data-v="sensitive"><span>Sensitive</span><small>Stings, flushes, reacts</small></button>
+      </div>
+    </div>
+
+    <div class="grp">
+      <div class="glabel"><b>2 · Your main concern</b><span>One only. Fixing one thing at a time is faster.</span></div>
+      <div class="opts" id="concernOpts" role="group" aria-label="Main concern">
+        <button class="opt" data-v="acne"><span>Acne &amp; breakouts</span><small>Active spots, clogged pores</small></button>
+        <button class="opt" data-v="barrier"><span>Damaged barrier</span><small>Stinging, redness, tightness</small></button>
+        <button class="opt" data-v="dark-spots"><span>Dark spots &amp; tone</span><small>Marks, uneven colour</small></button>
+        <button class="opt on" data-v="pores"><span>Pores &amp; texture</span><small>Blackheads, rough surface</small></button>
+        <button class="opt" data-v="anti-aging"><span>Fine lines</span><small>Firmness, early wrinkles</small></button>
+      </div>
+    </div>
+
+    <div class="grp">
+      <div class="glabel"><b>3 · Your budget</b><span>Per product, in Korea. Prices are typical ranges, not promises.</span></div>
+      <div class="opts" id="budgetOpts" role="group" aria-label="Budget">
+        <button class="opt on" data-v="budget"><span>Budget</span><small>Under ₩15,000 each</small></button>
+        <button class="opt" data-v="mid"><span>Mid</span><small>₩20,000–45,000 each</small></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" aria-live="polite">
+    <div class="rhead">
+      <div>
+        <div class="tags" id="rtags"></div>
+        <h2 id="rtitle"></h2>
+        <p id="rsub"></p>
+      </div>
+      <div class="rtools">
+        <button class="btn btn-a" id="dlBtn">↓ Save routine card</button>
+        <button class="btn btn-b" id="copyBtn">Copy as text</button>
+      </div>
+    </div>
+
+    <div class="rgrid">
+      <div class="rtcol">
+        <div class="blockcard">
+          <h3 id="ampmTitle">Morning</h3>
+          <div class="ampm" role="tablist">
+            <button id="tabAM" class="on" role="tab" aria-selected="true">AM · <span id="amN">5</span> steps</button>
+            <button id="tabPM" role="tab" aria-selected="false">PM · <span id="pmN">5</span> steps</button>
+          </div>
+          <div id="stepsAM"></div>
+          <div id="stepsPM" style="display:none"></div>
+        </div>
+        <div class="blockcard">
+          <h3>Do not mix these</h3>
+          <p class="hint">The pairings that cause most of the irritation people blame on "sensitive skin".</p>
+          <div id="warns"></div>
+        </div>
+      </div>
+
+      <div class="rtcol">
+        <div class="blockcard preview">
+          <h3>Your routine card</h3>
+          <div class="canvaswrap"><canvas id="card" width="1080" height="1350" role="img" aria-label="K-beauty routine card preview"></canvas></div>
+          <p class="caphint">1080 × 1350 px · PNG · fits a phone lock screen or a saved photo</p>
+        </div>
+        <div class="blockcard">
+          <h3>Key ingredients</h3>
+          <div class="ing" id="ings"></div>
+        </div>
+        <div class="blockcard">
+          <h3>Shopping list</h3>
+          <table class="shop" id="shoplist">
+            <thead><tr><th>Category</th><th style="text-align:right">Typical price</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div class="budgetnote" id="budgetnote"></div>
+          <div class="avoid" id="avoidbox"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<main class="wrap">
+
+  <section class="block" id="logic">
+    <p class="kicker">The logic</p>
+    <h2>Five steps, in this order</h2>
+    <p class="sub">A Korean routine is not ten products. It is thin layers, thinnest first, sealed with something that holds water. Here is why each step exists — and what happens when you move one.</p>
+    <div class="cols c3">
+      <div class="mini"><div class="n">01 · CLEANSE</div><h3>Take off the day, not the barrier</h3><p>A low-pH cleanser (around pH 5.5) leaves the acid mantle intact. If your face feels tight and squeaky, the cleanser is doing damage, not a good job.</p><p>Oil cleanse only when you wore sunscreen or make-up.</p></div>
+      <div class="mini"><div class="n">02 · TONE</div><h3>Re-wet the skin</h3><p>Toners in Korea are hydrating, not astringent. Two or three thin pats of a watery toner do more for dryness than doubling your cream.</p></div>
+      <div class="mini"><div class="n">03 · TREAT</div><h3>One active, one job</h3><p>BHA for pores, niacinamide for tone and oil, retinol for texture and lines, vitamin C for pigmentation. One at a time, or you will not know which one wrecked your week.</p></div>
+      <div class="mini"><div class="n">04 · MOISTURISE</div><h3>Seal what you just put on</h3><p>Water without a seal evaporates. Gel cream for oily skin, ceramide cream for dry — the texture matters more than the price.</p></div>
+      <div class="mini"><div class="n">05 · PROTECT</div><h3>SPF is the whole routine</h3><p>Every fading, anti-aging and "glow" claim collapses without daily sunscreen. SPF50+ / PA++++ is the Korean standard, and it is cheap.</p></div>
+      <div class="mini" style="background:var(--sage-xl);border-color:#cfe0d5"><div class="n">RULE</div><h3>Thin → thick, water → oil</h3><p>Serums before creams, actives on clean dry skin, sunscreen last in the morning. Wait 20–30 seconds between layers so nothing pills.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="label">
+    <p class="kicker">Read the bottle</p>
+    <h2>The Korean label, word by word</h2>
+    <p class="sub">Most of a Korean cosmetic box is regulation, not marketing. These are the words that decide whether a product is fresh, what it is allowed to claim, and whether it is actually the functional product you are paying for.</p>
+    <table class="dec"><thead><tr><th>Korean</th><th>English</th><th>What it actually tells you</th></tr></thead><tbody id="krtable"></tbody></table>
+  </section>
+
+  <section class="block" id="matrix">
+    <p class="kicker">Compatibility</p>
+    <h2>Ingredient pairs at a glance</h2>
+    <p class="sub">● = fine together · ◐ = fine with a gap or alternate days · ✕ = keep apart. This is the table the routine builder checks your steps against.</p>
+    <div style="overflow-x:auto">
+    <table class="mx">
+      <thead><tr><th></th><th>Vitamin C</th><th>Retinol</th><th>BHA</th><th>AHA</th><th>Benzoyl peroxide</th><th>Niacinamide</th></tr></thead>
+      <tbody>
+        <tr><td>Vitamin C</td><td>—</td><td class="maybe">◐ AM / PM</td><td class="maybe">◐ separate</td><td class="maybe">◐ separate</td><td class="no">✕ degrades</td><td class="ok">● fine</td></tr>
+        <tr><td>Retinol</td><td class="maybe">◐ AM / PM</td><td>—</td><td class="no">✕ same night</td><td class="no">✕ same night</td><td class="no">✕ degrades</td><td class="ok">● fine</td></tr>
+        <tr><td>BHA</td><td class="maybe">◐ separate</td><td class="no">✕ same night</td><td>—</td><td class="maybe">◐ low %</td><td class="maybe">◐ dry skin</td><td class="ok">● fine</td></tr>
+        <tr><td>AHA</td><td class="maybe">◐ separate</td><td class="no">✕ same night</td><td class="maybe">◐ low %</td><td>—</td><td class="maybe">◐ dry skin</td><td class="ok">● fine</td></tr>
+        <tr><td>Benzoyl peroxide</td><td class="no">✕ degrades</td><td class="no">✕ degrades</td><td class="maybe">◐ dry skin</td><td class="maybe">◐ dry skin</td><td>—</td><td class="ok">● fine</td></tr>
+        <tr><td>Niacinamide</td><td class="ok">● fine</td><td class="ok">● fine</td><td class="ok">● fine</td><td class="ok">● fine</td><td class="ok">● fine</td><td>—</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="disclosure">General cosmetic guidance, not medical advice. If you use prescription retinoids, antibiotics or acids, follow the prescriber's instructions over anything here.</p>
+  </section>
+
+  <section class="block" id="oliveyoung">
+    <p class="kicker">In the store</p>
+    <h2>Buying it in Seoul without wasting money</h2>
+    <p class="sub">Olive Young is the default stop for K-beauty, and the store is designed to make the shelf look like advice. Three habits fix that: shop the category, read the back, and claim the tax refund.</p>
+    <div class="cols c2">
+      <div class="mini"><div class="n">SHELF</div><h3>The "bestseller" shelf is a sales chart</h3><p>Rankings are units sold, not suitability. A 10-step viral product sells because it is viral. Start at the category you need — cleanser, toner, active, cream, SPF — and pick from the ingredient list, not the rank.</p></div>
+      <div class="mini"><div class="n">PRICE</div><h3>Price tags lie about value</h3><p>Korean roadshop lines are cheap and well formulated; a ₩9,000 cleanser is often the same surfactant system as a ₩30,000 one. Spend on the active and the sunscreen, save on the cleanser and toner.</p></div>
+      <div class="mini"><div class="n">REFUND</div><h3>Tax refund starts at ₩15,000</h3><p>Foreign visitors can get the 10% VAT back on a transaction of ₩15,000 or more, with a passport. Immediate refund at the counter is capped at under ₩1,000,000 per transaction and ₩5,000,000 in total per trip; above that, take the receipt to the airport. Goods must leave Korea within 3 months.</p></div>
+      <div class="mini"><div class="n">LABEL</div><h3>기능성화장품 is the word worth paying for</h3><p>It marks a product reviewed or reported to Korea's regulator for whitening, wrinkle, UV or acne relief. If a bottle claims "whitening" without it, the claim is marketing.</p></div>
+      <div class="mini"><div class="n">SAMPLES</div><h3>Free samples are a test, not a gift</h3><p>Ask for sachets of the thing you were going to buy. Three days behind the ear beats a full bottle on your face.</p></div>
+      <div class="mini"><div class="n">TIMING</div><h3>Sales are scheduled, not lucky</h3><p>Big chain sales come monthly and around holidays; the same product is often 30–50% cheaper then. Buy a travel size first, wait for the sale for the full size.</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="products">
+    <p class="kicker">Go deeper</p>
+    <h2>The printed version</h2>
+    <p class="sub">The tool gives you the routine. The guide gives you the label decoder, the 28-day tracker and the store map you can carry into Olive Young.</p>
+    <div class="products">
+      <a class="product lead" href="https://whitemission.gumroad.com/l/kbeauty-oliveyoung-guide" target="_blank" rel="noopener sponsored">
+        <span class="tag">Main guide</span>
+        <h3>K-Beauty &amp; Olive Young Survival Guide + 28-Day Tracker</h3>
+        <p>24 pages: the full label decoder (까지 vs 제조), the ingredient-compatibility matrix, skin-type routines, category-by-category shopping tips, printable 28-day skin and product trackers. PDF for phone, tablet and print.</p>
+        <span class="price">$7.99</span>
+        <span class="go">Get the guide →</span>
+      </a>
+      <a class="product" href="https://whitemission.gumroad.com/l/seoul-travel-cafe-survival-kit" target="_blank" rel="noopener sponsored">
+        <span class="tag">Travel</span>
+        <h3>Seoul Travel &amp; Cafe Survival Kit</h3>
+        <p>24-page PDF and 6 pocket cards for ordering, paying and getting around Seoul — the sentences you actually need at the counter.</p>
+        <span class="price">$5.99</span>
+        <span class="go">Get the kit →</span>
+      </a>
+      <a class="product" href="https://whitemission.gumroad.com/l/read-hangul-starter-kit" target="_blank" rel="noopener sponsored">
+        <span class="tag">Read the signs</span>
+        <h3>ReadHangul Starter Kit</h3>
+        <p>Learn to read Hangul in a week: 7 lessons, 227 phrases, 100 word cards and an offline trainer. The labels on your skincare stop being decoration.</p>
+        <span class="price">$19</span>
+        <span class="go">Get the kit →</span>
+      </a>
+    </div>
+    <p class="disclosure">Those three cards are paid products from the studio that made this free tool. This tool has no ads and no account; what you pick never leaves the page.</p>
+  </section>
+
+  <section class="block" id="faq">
+    <p class="kicker">Questions</p>
+    <h2>Before you buy anything</h2>
+    <details class="faq" open><summary>Is this a dermatologist's advice?</summary><p>No. This is general cosmetic guidance built from Korean cosmetic regulation and widely published ingredient information, written with AI assistance and edited before publication. It is not medical advice and it does not know your skin. For acne, rosacea, eczema or prescription retinoids, ask a doctor or pharmacist.</p></details>
+    <details class="faq"><summary>What order do Korean skincare steps go in?</summary><p>Thinnest to thickest. Morning: cleanse → tone → treat (serum) → moisturise → sunscreen. Night: oil cleanse (if you wore SPF or make-up) → water cleanse → active → hydrating layer → cream. Actives go on clean, dry skin, before anything occlusive.</p></details>
+    <details class="faq"><summary>Can I use retinol and vitamin C together?</summary><p>Separate them — vitamin C in the morning, retinol at night. They prefer different pH, and both irritate. More and more formulas combine them stably, but AM/PM is the default that works for everyone.</p></details>
+    <details class="faq"><summary>Is vitamin C with niacinamide actually bad?</summary><p>No. The claim comes from a 1960s lab experiment at high heat and has been repeated ever since. Modern formulas use them together routinely. If your skin flushes, it is the percentage, not the pairing.</p></details>
+    <details class="faq"><summary>What does 까지 mean on the box?</summary><p>까지 means "until". 2027.05.03까지 is the use-by date. 제조 is the manufacture date, so you add the shelf life yourself. If the box says 개봉 후 사용기간 12개월 (or shows a 12M jar), the clock starts when you open it.</p></details>
+    <details class="faq"><summary>Do I need an oil cleanser?</summary><p>Only if you wear sunscreen or make-up — which, if you follow step 5, is every day. A cleansing balm or oil removes filters that a water cleanser leaves behind. Oily skin can use one and still be fine; just rinse properly.</p></details>
+    <details class="faq"><summary>How long until I see a difference?</summary><p>Hydration: days. Pores and texture: 4–6 weeks. Pigmentation: 8–12 weeks and only with daily sunscreen. Retinoid results: 3 months. Anyone promising a week is selling something.</p></details>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="./">Salary &amp; tax calculators</a>
+      <a href="hangul-name.html">Korean name card maker</a>
+      <a href="year-end-tax.html">2026 연말정산 계산기</a>
+      <a href="https://whitemission.gumroad.com/l/kbeauty-oliveyoung-guide" rel="noopener sponsored" target="_blank">K-Beauty &amp; Olive Young Guide</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+    <p><b>K-Beauty Routine Builder</b> · a free tool from Moneycalc Studio. Ingredient guidance is general cosmetic information, not medical advice. Prices are typical Korean retail ranges and change often.</p>
+    <p>No account, no upload, no tracking of what you select. The routine and the card are generated on your device.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script id="kb-core">
+/*!
+ * K-Beauty Routine Engine v1.0
+ * Rule-based AM/PM routine builder for Korean skincare:
+ * skin type x concern x budget -> steps, warnings, ingredient guide, shopping list.
+ * No DOM, no network. Testable in QuickJS / Node / the browser.
+ */
+(function (root) {
+  'use strict';
+
+  /* ------------------------------------------------------------------ data */
+
+  var SKIN = {
+    oily: {
+      label: 'Oily',
+      tagline: 'Shine by noon, visible pores, make-up slides off.',
+      cleanse: 'Low-pH gel cleanser',
+      cleanseWhy: 'A gel cleanser lifts sebum without the tight, squeaky feeling that pushes oil production up.',
+      tone: 'BHA toner or watery essence',
+      moist: 'Oil-free gel cream',
+      spf: 'Fluid or gel sunscreen, SPF50+ / PA++++',
+      note: 'Skip heavy creams and oil cleansers unless you wore sunscreen or make-up.'
+    },
+    dry: {
+      label: 'Dry',
+      tagline: 'Tight after washing, flakes on cheeks, fine lines look deeper.',
+      cleanse: 'Cream or milky cleanser',
+      cleanseWhy: 'Cream cleansers leave some lipid behind, so the barrier is not stripped twice a day.',
+      tone: 'Hydrating toner, 2-3 thin layers',
+      moist: 'Ceramide cream or balm',
+      spf: 'Cream sunscreen, SPF50+ / PA++++',
+      note: 'Layer a watery toner rather than one thick cream — Korean routines hydrate in thin sheets.'
+    },
+    combination: {
+      label: 'Combination',
+      tagline: 'Oily T-zone, normal or dry cheeks, two different faces.',
+      cleanse: 'Low-pH gel cleanser',
+      cleanseWhy: 'One gentle cleanser for the whole face beats two harsh ones for two zones.',
+      tone: 'Hydrating toner, BHA only on the T-zone',
+      moist: 'Light lotion, extra cream on cheeks',
+      spf: 'Fluid sunscreen, SPF50+ / PA++++',
+      note: 'Treat zones, not the whole face: BHA on nose and chin, cream on cheeks.'
+    },
+    sensitive: {
+      label: 'Sensitive',
+      tagline: 'Stings, flushes or itches easily; reacts to new products.',
+      cleanse: 'Fragrance-free gel or cream cleanser',
+      cleanseWhy: 'Fewer surfactants and no fragrance means fewer chances to react.',
+      tone: 'Centella or panthenol toner',
+      moist: 'Ceramide cream, short ingredient list',
+      spf: 'Mineral (zinc oxide) sunscreen or a tested chemical one',
+      note: 'Start with 4 steps and no exfoliant for two weeks. Add one product at a time.'
+    }
+  };
+
+  var CONCERN = {
+    acne: {
+      label: 'Acne & breakouts',
+      short: 'Acne',
+      headline: 'Calm active breakouts first, then keep the pore clear.',
+      actives: ['Salicylic acid (BHA)', 'Niacinamide', 'Centella asiatica', 'Zinc PCA', 'Benzoyl peroxide (spot only)'],
+      amTreat: 'Niacinamide 2-5% serum',
+      pmTreat: 'Salicylic acid 0.5-2% toner or serum, 3x a week',
+      weekly: 'Clay mask on the T-zone once a week; no scrub on active spots.',
+      avoid: 'Alcohol-heavy toners, physical scrubs on inflamed skin, layering BHA and retinol on the same night.',
+      ingredients: ['salicylic', 'niacinamide', 'centella', 'zinc', 'benzoyl']
+    },
+    barrier: {
+      label: 'Damaged barrier',
+      short: 'Barrier',
+      headline: 'Stop the actives. Rebuild the wall for two weeks.',
+      actives: ['Ceramide NP', 'Panthenol (B5)', 'Madecassoside', 'Squalane', 'Glycerin'],
+      amTreat: 'Panthenol or centella ampoule',
+      pmTreat: 'Ceramide cream, no exfoliant',
+      weekly: 'No exfoliation, no clay, no retinoid until stinging stops.',
+      avoid: 'AHA/BHA, retinoids, fragrance and essential oils, hot water, foaming cleansers twice a day.',
+      ingredients: ['ceramide', 'panthenol', 'madecassoside', 'squalane', 'glycerin']
+    },
+    'dark-spots': {
+      label: 'Dark spots & tone',
+      short: 'Dark spots',
+      headline: 'Fade with two actives and one non-negotiable: sunscreen.',
+      actives: ['Vitamin C (ascorbic acid or a stabilised derivative)', 'Niacinamide', 'Arbutin', 'Tranexamic acid', 'Adenosine'],
+      amTreat: 'Vitamin C 10-15% serum, then sunscreen',
+      pmTreat: 'Niacinamide or tranexamic acid serum',
+      weekly: 'One gentle AHA night a week if skin tolerates it.',
+      avoid: 'Benzoyl peroxide in the same layer as vitamin C, and any fading routine without daily SPF.',
+      ingredients: ['ascorbic', 'niacinamide', 'arbutin', 'tranexamic', 'adenosine']
+    },
+    pores: {
+      label: 'Pores & texture',
+      short: 'Pores',
+      headline: 'Keep the pore empty and the surface smooth — slowly.',
+      actives: ['Salicylic acid (BHA)', 'Niacinamide', 'Retinal or retinol', 'Clay', 'Panthenol'],
+      amTreat: 'Niacinamide 5% serum',
+      pmTreat: 'BHA 2-3 nights a week, retinal 1-2 nights (not the same night)',
+      weekly: 'Oil cleanse 3x a week; clay mask once; no pore strips.',
+      avoid: 'Pore strips, squeezing, and BHA + retinal on the same night.',
+      ingredients: ['salicylic', 'niacinamide', 'retinal', 'retinol', 'clay']
+    },
+    'anti-aging': {
+      label: 'Fine lines & firmness',
+      short: 'Anti-aging',
+      headline: 'Retinoid at night, antioxidant and SPF in the morning.',
+      actives: ['Retinol or retinal', 'Peptides', 'Adenosine', 'Vitamin C', 'Niacinamide'],
+      amTreat: 'Vitamin C serum + peptide essence',
+      pmTreat: 'Retinal 0.05-0.1% or retinol 0.3%, 2 nights a week to start',
+      weekly: 'One recovery night between retinoid nights; no AHA on retinoid nights.',
+      avoid: 'Retinoid with AHA/BHA or benzoyl peroxide in the same layer; waxing while on a retinoid.',
+      ingredients: ['retinol', 'retinal', 'peptide', 'adenosine', 'ascorbic']
+    }
+  };
+
+  var BUDGET = {
+    budget: {
+      label: 'Budget',
+      note: 'Under about ₩15,000 per product — one cleanser, one active, one moisturiser, one sunscreen. Fewer products, bigger bottles.',
+      factor: 'budget',
+      tiers: {
+        cleanse: '₩8,000–15,000',
+        tone: '₩8,000–15,000',
+        treat: '₩10,000–18,000',
+        moist: '₩9,000–16,000',
+        spf: '₩9,000–16,000',
+        extra: '₩1,000–3,000 per sheet mask'
+      }
+    },
+    mid: {
+      label: 'Mid',
+      note: '₩20,000–45,000 per product — room for a separate essence, an ampoule and a treatment step.',
+      factor: 'mid',
+      tiers: {
+        cleanse: '₩18,000–30,000',
+        tone: '₩20,000–32,000',
+        treat: '₩28,000–55,000',
+        moist: '₩25,000–45,000',
+        spf: '₩20,000–35,000',
+        extra: '₩3,000–6,000 per sheet mask'
+      }
+    }
+  };
+
+  var INGREDIENTS = {
+    niacinamide: {
+      name: 'Niacinamide',
+      kr: '나이아신아마이드',
+      does: 'Evens tone, calms oil and supports the barrier at 2-5%.',
+      look: '2-5% is the tested range for cosmetics; 10%+ is not automatically better.',
+      caution: 'Can flush at high percentages. Fine with vitamin C in modern formulas.'
+    },
+    salicylic: {
+      name: 'Salicylic acid (BHA)',
+      kr: '살리실릭애씨드',
+      does: 'Oil-soluble exfoliant that gets inside the pore.',
+      look: '0.5-2%. In Korea, 0.5% is the level allowed for an acne-function cosmetic.',
+      caution: 'Do not pair with a scrub, a retinoid or benzoyl peroxide in the same layer.'
+    },
+    ascorbic: {
+      name: 'Vitamin C',
+      kr: '아스코빌릭애씨드',
+      does: 'Antioxidant that fades pigmentation and boosts collagen.',
+      look: '10-15% L-ascorbic acid at pH 3-3.5, or a stabilised derivative for sensitive skin.',
+      caution: 'Oxidises in light and air; a brown serum is a dead serum. Keep BPO separate.'
+    },
+    retinol: {
+      name: 'Retinol',
+      kr: '레티놀',
+      does: 'Speeds up cell turnover; the slow route to smoother texture.',
+      look: '0.1-0.3% to start, 2 nights a week, buffered with moisturiser.',
+      caution: 'Not in pregnancy. No AHA/BHA or BPO on the same night. Use SPF daily.'
+    },
+    retinal: {
+      name: 'Retinal (retinaldehyde)',
+      kr: '레티날',
+      does: 'One conversion step closer to retinoic acid than retinol, so it acts faster.',
+      look: '0.05-0.1% for beginners; 2 nights a week.',
+      caution: 'Same rules as retinol: night only, no acids the same night, no pregnancy.'
+    },
+    ceramide: {
+      name: 'Ceramide NP',
+      kr: '세라마이드',
+      does: 'Replaces the lipid that holds the skin barrier together.',
+      look: 'Ceramide + cholesterol + fatty acid in one formula works better than ceramide alone.',
+      caution: 'Needs a cream texture to work; a watery toner with ceramide is mostly marketing.'
+    },
+    panthenol: {
+      name: 'Panthenol (pro-vitamin B5)',
+      kr: '판테놀',
+      does: 'Soothes and holds water in the upper layer.',
+      look: '1-5%. Look for it high on the list of a barrier product.',
+      caution: 'Very few reactions; a safe first active for reactive skin.'
+    },
+    centella: {
+      name: 'Centella asiatica',
+      kr: '병풀추출물',
+      does: 'Traditional soothing extract; the madecassoside fraction is the studied part.',
+      look: '"Centella asiatica extract" high in the list, or madecassoside named on the front.',
+      caution: 'It is a plant extract — patch test if you react to botanicals.'
+    },
+    madecassoside: {
+      name: 'Madecassoside',
+      kr: '마데카소사이드',
+      does: 'Isolated centella compound used for redness and barrier recovery.',
+      look: '0.1-1%.',
+      caution: 'Works best alongside ceramides, not instead of them.'
+    },
+    hyaluronic: {
+      name: 'Hyaluronic acid',
+      kr: '히알루로닉애씨드',
+      does: 'Holds water; plumps the surface for a few hours.',
+      look: 'Several molecular weights, or a formula with glycerin too.',
+      caution: 'In dry air it can pull water from the skin — seal it with a cream.'
+    },
+    glycerin: {
+      name: 'Glycerin',
+      kr: '글리세린',
+      does: 'The cheapest, best-proven humectant in almost every Korean toner.',
+      look: 'Near the top of the list in a hydrating toner.',
+      caution: 'Sticky above about 10%; that is a texture issue, not a safety one.'
+    },
+    squalane: {
+      name: 'Squalane',
+      kr: '스쿠알란',
+      does: 'Light emollient that softens without a heavy film.',
+      look: 'Plant-derived squalane in an oil or cream.',
+      caution: 'Fine for most; avoid if you are prone to closed comedones from oils.'
+    },
+    arbutin: {
+      name: 'Arbutin',
+      kr: '알부틴',
+      does: 'Slows melanin production; the gentle brightener.',
+      look: '2-5% (the range recognised for a whitening-function cosmetic in Korea).',
+      caution: 'Slow — 8-12 weeks. Not the same as hydroquinone.'
+    },
+    tranexamic: {
+      name: 'Tranexamic acid',
+      kr: '트라넥사믹애씨드',
+      does: 'Targets stubborn pigmentation and post-acne marks.',
+      look: '2-5% in a serum, often with niacinamide.',
+      caution: 'Patch test; give it two months.'
+    },
+    adenosine: {
+      name: 'Adenosine',
+      kr: '아데노신',
+      does: 'Wrinkle-function ingredient that supports elasticity.',
+      look: '0.04% is the recognised cosmetic level.',
+      caution: 'Mild; it is a supporting act, not a retinoid replacement.'
+    },
+    peptide: {
+      name: 'Peptides',
+      kr: '펩타이드',
+      does: 'Signalling chains that support firmness in some formulas.',
+      look: 'Named peptides (e.g. acetyl hexapeptide-8) with a real percentage.',
+      caution: 'Evidence varies by peptide; treat marketing claims with suspicion.'
+    },
+    bpo: {
+      name: 'Benzoyl peroxide',
+      kr: '벤조일퍼옥사이드',
+      does: 'Kills acne bacteria; a spot treatment, not a whole-face layer.',
+      look: '2.5-5% as a thin spot layer at night.',
+      caution: 'Bleaches towels and hair. Degrades retinol and vitamin C — never the same layer.'
+    },
+    zinc: {
+      name: 'Zinc PCA',
+      kr: '징크피씨에이',
+      does: 'Reduces sebum and calms the look of breakouts.',
+      look: '0.1-1% in an oil-control serum.',
+      caution: 'Can be drying; pair with a moisturiser.'
+    },
+    clay: {
+      name: 'Clay (kaolin, bentonite)',
+      kr: '카올린',
+      does: 'Absorbs surface oil for a day.',
+      look: 'A wash-off mask, 10 minutes, T-zone only.',
+      caution: 'Overuse dries the barrier; once a week at most.'
+    },
+    spf: {
+      name: 'Sunscreen filters',
+      kr: '자외선차단',
+      does: 'The only step proven to prevent new pigmentation and photoaging.',
+      look: 'SPF50+ / PA++++ on the label — the Korean functional-cosmetic mark.',
+      caution: 'Reapply every 2 hours outdoors; no serum replaces it.'
+    }
+  };
+
+  var WARNINGS = [
+    {
+      id: 'retinol-acid',
+      pair: 'Retinol + AHA/BHA',
+      level: 'avoid-same-night',
+      why: 'Both speed up turnover. Together they cause redness, flakes and a stinging barrier far more often than either alone.',
+      fix: 'Retinoid at night on 2-3 days, acid on 1-2 different days, recovery nights in between.'
+    },
+    {
+      id: 'retinol-bpo',
+      pair: 'Retinol + benzoyl peroxide',
+      level: 'avoid-same-layer',
+      why: 'Benzoyl peroxide oxidises retinol, so both get weaker, and the irritation adds up.',
+      fix: 'BPO as a morning spot treatment; retinol at night. Never mix them in one layer.'
+    },
+    {
+      id: 'vitc-bpo',
+      pair: 'Vitamin C + benzoyl peroxide',
+      level: 'separate-am-pm',
+      why: 'BPO is a pro-oxidant: it breaks down vitamin C and can cancel most of the brightening you paid for.',
+      fix: 'Vitamin C in the morning, BPO at night (or on alternate days).'
+    },
+    {
+      id: 'vitc-retinol',
+      pair: 'Vitamin C + retinol',
+      level: 'separate-am-pm',
+      why: 'They want different pH. In the same layer one of them works below its optimum; newer formulas can coexist, but separate AM/PM is the safe default.',
+      fix: 'Vitamin C morning, retinoid night.'
+    },
+    {
+      id: 'acids-stack',
+      pair: 'AHA + BHA + scrub',
+      level: 'over-exfoliation',
+      why: 'Three exfoliants in one week is how a normal skin becomes a sensitive one.',
+      fix: 'One exfoliation step, 1-2 times a week. Drop the scrub entirely when using acids.'
+    },
+    {
+      id: 'vitc-niacinamide',
+      pair: 'Vitamin C + niacinamide',
+      level: 'myth',
+      why: 'The old warning came from a 1960s lab test at high heat, not from modern formulas. They are fine together.',
+      fix: 'No action needed — the only real limit is how much your skin tolerates.'
+    },
+    {
+      id: 'retinoid-pregnancy',
+      pair: 'Retinoids + pregnancy',
+      level: 'medical',
+      why: 'Retinoids are not used during pregnancy or breastfeeding.',
+      fix: 'Replace with peptides, niacinamide and sunscreen. Ask a doctor or pharmacist.'
+    },
+    {
+      id: 'fragrance-sensitive',
+      pair: 'Fragrance + sensitive skin',
+      level: 'caution',
+      why: 'Fragrance and essential oils are the most common cosmetic contact allergens.',
+      fix: 'Choose "fragrance-free" (무향), not "unscented".'
+    }
+  ];
+
+  var SHOP = {
+    cleanse: {
+      title: 'Cleansing',
+      budget: 'Low-pH gel cleanser 150-200 ml',
+      mid: 'Oil cleanser + low-pH water cleanser (double cleanse)',
+      where: 'Cleansing wall, near the entrance of most stores'
+    },
+    tone: {
+      title: 'Toner / essence',
+      budget: 'One hydrating toner 200-300 ml',
+      mid: 'Hydrating toner + one treatment essence',
+      where: 'Toner shelf, grouped by concern'
+    },
+    treat: {
+      title: 'Serum / ampoule',
+      budget: 'One active serum 30 ml that matches your concern',
+      mid: 'Two actives for different times of day',
+      where: 'Serum wall; the bestselling shelf is sales, not your skin'
+    },
+    moist: {
+      title: 'Moisturiser',
+      budget: 'Gel cream or lotion 100-150 ml',
+      mid: 'Lotion for day + ceramide cream for night',
+      where: 'Cream shelf; testers are there for texture, not for the face'
+    },
+    spf: {
+      title: 'Sunscreen',
+      budget: 'One SPF50+ / PA++++ 50 ml',
+      mid: 'Fluid for summer, cream for winter',
+      where: 'Front-of-store sun care, restocked all year'
+    },
+    extra: {
+      title: 'Masks & spot care',
+      budget: 'Sheet masks, pimple patches',
+      mid: 'Sheet masks + a wash-off mask + patches',
+      where: 'Mask wall; buy singles before a box'
+    }
+  };
+
+  var KR_LABEL = [
+    { kr: '사용기한', en: 'Use-by date', note: 'Followed by a date. The product is good until then, unopened.' },
+    { kr: '까지', en: '“until”', note: 'A date ending in 까지 is the use-by date, not the manufacture date. 2027.05.03까지 = good until 3 May 2027.' },
+    { kr: '제조', en: 'Manufactured', note: '제조 2025.05.03 or 제조연월일 is the manufacture date. Add the shelf life (usually 30-36 months) yourself — this is not an expiry date.' },
+    { kr: '개봉 후 사용기간', en: 'Period after opening', note: 'Shown as 12개월 or the open-jar symbol (12M). The clock starts when you open it.' },
+    { kr: '기능성화장품', en: 'Functional cosmetic', note: 'Means the product was reviewed or reported to the Korean regulator for whitening, wrinkle, UV or acne benefit.' },
+    { kr: '미백', en: 'Whitening / brightening', note: 'A functional claim: helps with melanin and tone. It is not “bleaching”.' },
+    { kr: '주름개선', en: 'Wrinkle improvement', note: 'Functional claim for elasticity and lines. Look for retinol or adenosine.' },
+    { kr: '자외선차단', en: 'UV protection', note: 'SPF and PA are printed next to it. SPF50+ / PA++++ is the common Korean ceiling.' },
+    { kr: '여드름성 피부 완화', en: 'Acne-prone skin relief', note: 'Functional claim, only for rinse-off cleansers at 0.5% salicylic acid.' },
+    { kr: '전성분', en: 'Full ingredients', note: 'The list is ordered by amount. Anything after the fragrance line is a trace.' },
+    { kr: '사용 시 주의사항', en: 'Cautions', note: 'Usually: stop if red spots or swelling appear, avoid on broken skin.' },
+    { kr: '제조번호', en: 'Batch code', note: 'For recalls, not for dating. Do not read it as an expiry date.' }
+  ];
+
+  /* ------------------------------------------------------------- helpers */
+
+  function pickConcernIngredient(concern) {
+    var c = typeof concern === 'string' ? (CONCERN[concern] || CONCERN.barrier) : concern;
+    var out = [];
+    for (var i = 0; i < c.ingredients.length; i++) {
+      var key = c.ingredients[i];
+      if (INGREDIENTS[key]) out.push({ key: key, data: INGREDIENTS[key] });
+    }
+    return out;
+  }
+
+  function routineWarnings(skinKey, concernKey, steps) {
+    var ids = ['vitc-niacinamide'];
+    var text = '';
+    for (var i = 0; i < steps.length; i++) {
+      text += ' ' + (steps[i].product || '') + ' ' + (steps[i].name || '');
+    }
+    text = text.toLowerCase();
+    function has(w) { return text.indexOf(w) >= 0; }
+    var acid = has('salicylic') || has('bha') || has('aha') || has('glycolic') || has('lactic');
+    var retinoid = has('retinol') || has('retinal');
+    var bpo = has('benzoyl');
+    var vitc = has('vitamin c') || has('ascorbic');
+
+    if (retinoid) ids.push('retinol-acid', 'retinol-bpo', 'vitc-retinol', 'retinoid-pregnancy');
+    else if (acid) ids.push('acids-stack');
+    if (bpo) ids.push('vitc-bpo');
+    if (vitc) ids.push('vitc-bpo', 'vitc-retinol');
+    if (!retinoid && acid && (concernKey === 'pores' || concernKey === 'acne')) ids.push('retinol-acid');
+    if (concernKey === 'barrier') ids.push('acids-stack', 'fragrance-sensitive');
+    if (skinKey === 'sensitive') ids.push('fragrance-sensitive');
+    // unique, keep order of importance
+    var order = ['retinol-acid', 'retinol-bpo', 'vitc-bpo', 'vitc-retinol', 'retinoid-pregnancy',
+      'acids-stack', 'fragrance-sensitive', 'vitc-niacinamide'];
+    var seen = {}, out = [];
+    for (var j = 0; j < order.length; j++) {
+      if (ids.indexOf(order[j]) >= 0 && !seen[order[j]]) {
+        for (var k = 0; k < WARNINGS.length; k++) {
+          if (WARNINGS[k].id === order[j]) { out.push(WARNINGS[k]); seen[order[j]] = 1; }
+        }
+      }
+    }
+    return out;
+  }
+
+  /* ------------------------------------------------------------ the build */
+
+  function build(skinKey, concernKey, budgetKey) {
+    var skin = SKIN[skinKey] || SKIN.combination;
+    var concern = CONCERN[concernKey] || CONCERN.barrier;
+    var budget = BUDGET[budgetKey] || BUDGET.budget;
+
+    var am = [
+      {
+        step: 1, slot: 'cleanse', name: 'Cleanse',
+        product: skinKey === 'dry' ? 'Cream or milky cleanser, lukewarm water' : skin.cleanse,
+        why: skin.cleanseWhy,
+        tip: '30 seconds is enough. Hot water strips the barrier faster than any product.'
+      },
+      {
+        step: 2, slot: 'tone', name: 'Tone',
+        product: skin.tone,
+        why: 'A watery toner re-wets the skin after washing, so the next layer spreads and absorbs evenly.',
+        tip: skinKey === 'oily' || skinKey === 'combination'
+          ? 'Pat 2 thin layers instead of one wet one. On combination skin, skip the BHA on the cheeks.'
+          : 'Pat 2-3 thin layers. Wait 20 seconds between layers.'
+      },
+      {
+        step: 3, slot: 'treat', name: 'Treat',
+        product: concern.amTreat,
+        why: concern.headline,
+        tip: 'Morning is for prevention and protection, not for strong exfoliation.'
+      },
+      {
+        step: 4, slot: 'moist', name: 'Moisturise',
+        product: skin.moist,
+        why: 'Sealing the water in is what makes the toner and serum worth buying.',
+        tip: skinKey === 'oily' ? 'A gel cream is enough. If it pills under sunscreen, you used too much.'
+          : 'Press it in with warm palms instead of rubbing.'
+      },
+      {
+        step: 5, slot: 'spf', name: 'Protect',
+        product: skin.spf,
+        why: 'UV is the main driver of new dark spots and of visible ageing. This step does more than any serum.',
+        tip: 'Two finger-lengths for the face and neck. Reapply every 2 hours outdoors.'
+      }
+    ];
+
+    var pm = [];
+    if (skinKey !== 'oily') {
+      pm.push({
+        step: 1, slot: 'cleanse', name: 'First cleanse',
+        product: 'Oil cleanser or cleansing balm, 60 seconds, dry hands',
+        why: 'Oil dissolves sunscreen and sebum that a water cleanser leaves behind.',
+        tip: 'Emulsify with a splash of water before rinsing — that is when the oil lets go.'
+      });
+    }
+    pm.push({
+      step: pm.length + 1, slot: 'cleanse', name: skinKey === 'oily' ? 'Cleanse' : 'Second cleanse',
+      product: skinKey === 'oily' ? skin.cleanse : (skinKey === 'dry' ? 'Cream cleanser, 20 seconds' : 'Low-pH gel cleanser, 20 seconds'),
+      why: skinKey === 'oily' ? 'One low-pH cleanser at night is enough for oily skin.' : 'The second cleanse takes off the oil residue, not the skin.',
+      tip: 'If your face feels tight after this, the cleanser is too strong.'
+    });
+    pm.push({
+      step: pm.length + 1, slot: 'treat', name: 'Treat',
+      product: concern.pmTreat,
+      why: concern.label + ': night is when the active does its work.',
+      tip: skinKey === 'sensitive'
+        ? 'For the first two weeks use the hydrating step here instead of the active.'
+        : 'Thin layer, whole face or the concerned zone only. Do not double up with another active.'
+    });
+    pm.push({
+      step: pm.length + 1, slot: 'tone', name: 'Hydrate',
+      product: skinKey === 'dry' ? 'Hydrating toner, 3 layers, then a hydrating serum' : 'Hydrating toner or essence',
+      why: 'Water first, oil second: watery layers under a cream hydrate far better than cream alone.',
+      tip: 'This is the step Korean routines spend the most time on. It is cheap to get right.'
+    });
+    pm.push({
+      step: pm.length + 1, slot: 'moist', name: 'Seal',
+      product: skin.moist + (concernKey === 'barrier' ? ' — a thicker layer than in the morning' : ''),
+      why: 'Overnight water loss is when the barrier repairs itself; the cream decides how well.',
+      tip: skinKey === 'dry' ? 'A thin layer of balm on the cheeks on cold nights.' : 'Skip the sleeping mask on oily skin — it is usually just a thicker cream.'
+    });
+
+    if (skinKey === 'sensitive') {
+      // keep 4 steps: cleanse, hydrate, treat(soothing), seal
+      pm = [pm[0], pm[1], {
+        step: 3, slot: 'tone', name: 'Soothe',
+        product: 'Centella or panthenol ampoule',
+        why: 'Reactive skin does better with soothing layers than with actives.',
+        tip: 'If it stings, stop. Stinging is not “working”.'
+      }, {
+        step: 4, slot: 'moist', name: 'Seal',
+        product: skin.moist,
+        why: 'A short, fragrance-free cream is the whole routine on a bad day.',
+        tip: 'Patch test behind the ear for 3 days before anything new touches your face.'
+      }];
+    }
+
+    var warnings = routineWarnings(skinKey, concernKey, am.concat(pm));
+    var ingredientList = pickConcernIngredient(concern);
+    // always add the two backbone ingredients
+    ingredientList.push({ key: 'ceramide', data: INGREDIENTS.ceramide });
+    ingredientList.push({ key: 'spf', data: INGREDIENTS.spf });
+
+    var shopping = [];
+    var order = ['cleanse', 'tone', 'treat', 'moist', 'spf', 'extra'];
+    for (var i = 0; i < order.length; i++) {
+      var slot = order[i];
+      shopping.push({
+        slot: slot,
+        title: SHOP[slot].title,
+        item: budgetKey === 'mid' ? SHOP[slot].mid : SHOP[slot].budget,
+        price: budget.tiers[slot],
+        where: SHOP[slot].where
+      });
+    }
+
+    var title = skin.label + ' skin · ' + concern.short;
+    var subtitle = concern.headline;
+
+    return {
+      skin: skinKey, concern: concernKey, budget: budgetKey,
+      title: title,
+      subtitle: subtitle,
+      skinLabel: skin.label,
+      concernLabel: concern.label,
+      budgetLabel: budget.label,
+      concernHeadline: concern.headline,
+      note: skin.note,
+      avoid: concern.avoid,
+      weekly: concern.weekly,
+      actives: concern.actives,
+      am: am,
+      pm: pm,
+      amCount: am.length,
+      pmCount: pm.length,
+      warnings: warnings,
+      ingredients: ingredientList,
+      shopping: shopping,
+      budgetNote: budget.note,
+      totalSteps: am.length + pm.length
+    };
+  }
+
+  function cardLines(result) {
+    var out = [];
+    out.push('AM');
+    for (var i = 0; i < result.am.length; i++) {
+      out.push(result.am[i].step + '. ' + result.am[i].name + ' — ' + result.am[i].product);
+    }
+    out.push('');
+    out.push('PM');
+    for (var j = 0; j < result.pm.length; j++) {
+      out.push(result.pm[j].step + '. ' + result.pm[j].name + ' — ' + result.pm[j].product);
+    }
+    return out;
+  }
+
+  function textSummary(result) {
+    var L = [];
+    L.push('K-BEAUTY ROUTINE — ' + result.skinLabel + ' skin · ' + result.concernLabel);
+    L.push(result.concernHeadline);
+    L.push('');
+    L.push('AM');
+    for (var i = 0; i < result.am.length; i++) {
+      L.push(result.am[i].step + '. ' + result.am[i].name + ': ' + result.am[i].product);
+    }
+    L.push('');
+    L.push('PM');
+    for (var j = 0; j < result.pm.length; j++) {
+      L.push(result.pm[j].step + '. ' + result.pm[j].name + ': ' + result.pm[j].product);
+    }
+    L.push('');
+    L.push('WATCH OUT');
+    for (var k = 0; k < result.warnings.length; k++) {
+      L.push('· ' + result.warnings[k].pair + ' — ' + result.warnings[k].fix);
+    }
+    L.push('');
+    L.push('Built free at https://whitemission90-ui.github.io/Moneycalc/kbeauty-routine.html');
+    L.push('Guide: K-Beauty & Olive Young Survival Guide + 28-Day Tracker');
+    return L.join('\n');
+  }
+
+  root.KBeauty = {
+    SKIN: SKIN, CONCERN: CONCERN, BUDGET: BUDGET,
+    INGREDIENTS: INGREDIENTS, WARNINGS: WARNINGS, SHOP: SHOP, KR_LABEL: KR_LABEL,
+    build: build, cardLines: cardLines, textSummary: textSummary
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = root.KBeauty;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+</script>
+
+<script id="kb-ui">
+(function () {
+  'use strict';
+  var KB = window.KBeauty;
+  var state = { skin: 'combination', concern: 'pores', budget: 'budget' };
+  var last = null;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c];
+    });
+  }
+
+  /* ---------------- option groups ---------------- */
+  ['skinOpts', 'concernOpts', 'budgetOpts'].forEach(function (gid) {
+    var g = $(gid);
+    g.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.opt') : null;
+      if (!b) return;
+      var key = gid === 'skinOpts' ? 'skin' : gid === 'concernOpts' ? 'concern' : 'budget';
+      state[key] = b.getAttribute('data-v');
+      var kids = g.querySelectorAll('.opt');
+      for (var i = 0; i < kids.length; i++) {
+        if (kids[i] === b) kids[i].classList.add('on'); else kids[i].classList.remove('on');
+      }
+      render();
+    });
+  });
+
+  /* ---------------- render ---------------- */
+  function stepHTML(s) {
+    return '<div class="step"><div class="n">' + s.step + '</div><div>' +
+      '<h4>' + esc(s.name) + '</h4>' +
+      '<div class="prod">' + esc(s.product) + '</div>' +
+      '<p class="why">' + esc(s.why) + '</p>' +
+      '<p class="tip"><b>Tip</b><span>' + esc(s.tip) + '</span></p>' +
+      '</div></div>';
+  }
+
+  function render() {
+    var r = KB.build(state.skin, state.concern, state.budget);
+    last = r;
+
+    $('rtags').innerHTML = '<span class="tag">' + esc(r.skinLabel) + '</span>' +
+      '<span class="tag blush">' + esc(r.concernLabel) + '</span>' +
+      '<span class="tag">' + esc(r.budgetLabel) + ' budget</span>';
+    $('rtitle').textContent = r.title;
+    $('rsub').textContent = r.subtitle;
+
+    $('amN').textContent = r.amCount;
+    $('pmN').textContent = r.pmCount;
+    $('stepsAM').innerHTML = r.am.map(stepHTML).join('');
+    $('stepsPM').innerHTML = r.pm.map(stepHTML).join('');
+
+    $('warns').innerHTML = r.warnings.map(function (w) {
+      var ok = w.level === 'myth';
+      return '<div class="warn"><div class="ic' + (ok ? ' ok' : '') + '">' + (ok ? '✓' : '!') + '</div><div>' +
+        '<h4>' + esc(w.pair) + '</h4><p>' + esc(w.why) + '</p>' +
+        '<div class="fix">→ ' + esc(w.fix) + '</div></div></div>';
+    }).join('');
+
+    $('ings').innerHTML = r.ingredients.map(function (it) {
+      var d = it.data;
+      return '<div class="row"><div class="nm"><b>' + esc(d.name) + '</b><span>' + esc(d.kr) + '</span></div>' +
+        '<p>' + esc(d.does) + '</p>' +
+        '<div class="lk">Look for: ' + esc(d.look) + '</div>' +
+        '<div class="ct">Watch: ' + esc(d.caution) + '</div></div>';
+    }).join('');
+
+    var tb = $('shoplist').querySelector('tbody');
+    tb.innerHTML = r.shopping.map(function (s) {
+      return '<tr><td><b>' + esc(s.title) + '</b><small>' + esc(s.item) + '</small></td>' +
+        '<td class="p">' + esc(s.price) + '</td></tr>';
+    }).join('');
+    $('budgetnote').innerHTML = '<b>' + esc(r.budgetLabel) + ':</b> ' + esc(r.budgetNote);
+    $('avoidbox').innerHTML = '<b>Skip:</b> ' + esc(r.avoid) + '<br><b>Weekly:</b> ' + esc(r.weekly);
+
+    $('krtable').innerHTML = KB.KR_LABEL.map(function (x) {
+      return '<tr><td class="kr">' + esc(x.kr) + '</td><td class="en">' + esc(x.en) + '</td><td>' + esc(x.note) + '</td></tr>';
+    }).join('');
+
+    $('result').classList.add('show');
+    drawCard(r);
+  }
+
+  /* ---------------- tabs ---------------- */
+  $('tabAM').addEventListener('click', function () {
+    $('tabAM').classList.add('on'); $('tabPM').classList.remove('on');
+    $('tabAM').setAttribute('aria-selected', 'true'); $('tabPM').setAttribute('aria-selected', 'false');
+    $('stepsAM').style.display = ''; $('stepsPM').style.display = 'none';
+  });
+  $('tabPM').addEventListener('click', function () {
+    $('tabPM').classList.add('on'); $('tabAM').classList.remove('on');
+    $('tabPM').setAttribute('aria-selected', 'true'); $('tabAM').setAttribute('aria-selected', 'false');
+    $('stepsPM').style.display = ''; $('stepsAM').style.display = 'none';
+  });
+
+  /* ---------------- canvas card ---------------- */
+  var CW = 1080, CH = 1350;
+  var FAM = '"Helvetica Neue",Helvetica,Arial,sans-serif';
+  var INK = '#1c2420', INK2 = '#41504a', MUTED = '#78857e',
+      CREAM = '#fbf7f0', SAGE = '#1f3b32', SAGE_L = '#dfeae2',
+      BLUSH = '#f0cdb9', ROSE = '#a34f2c', LINE = '#e2d7c6';
+
+  function roundRect(ctx, x, y, w, h, r) {
+    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); return; }
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+
+  function wrap(ctx, text, maxW) {
+    var words = String(text).split(' '), lines = [], cur = '';
+    for (var i = 0; i < words.length; i++) {
+      var t = (cur ? cur + ' ' : '') + words[i];
+      if (ctx.measureText(t).width <= maxW || !cur) cur = t;
+      else { lines.push(cur); cur = words[i]; }
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  /* Everything is measured before it is drawn: three type sizes, the largest
+     one that still fits between the header band and the warning strip wins. */
+  var CARD_TOP = 306;
+  var CARD_COLW = 428;
+  function measureCard(ctx, r) {
+    var sizes = [
+      { p: 19.5, plh: 26, tip: 15, tlh: 21, name: 19 },
+      { p: 18.5, plh: 24, tip: 14.2, tlh: 19.5, name: 18 },
+      { p: 17, plh: 22, tip: 13.2, tlh: 18, name: 17 }
+    ];
+    var warnN = Math.min(3, r.warnings.length);
+    var warnH = 58 + warnN * 27;
+    var warnTop = CH - 106 - warnH - 18;
+    var colW = CARD_COLW;
+    var out = null;
+    for (var s = 0; s < sizes.length; s++) {
+      var sz = sizes[s], cols = [], hMax = 0;
+      [r.am, r.pm].forEach(function (steps) {
+        var y = 0, prods = [], tips = [];
+        for (var i = 0; i < steps.length; i++) {
+          ctx.font = '400 ' + sz.p + 'px ' + FAM;
+          var pl = wrap(ctx, steps[i].product, colW - 42);
+          ctx.font = '400 ' + sz.tip + 'px ' + FAM;
+          var tl = wrap(ctx, steps[i].tip, colW - 42);
+          prods.push(pl); tips.push(tl);
+          y += 27 + pl.length * sz.plh + 5 + tl.length * sz.tlh + 10;
+        }
+        cols.push({ y: y, prods: prods, tips: tips });
+        hMax = Math.max(hMax, y);
+      });
+      ctx.font = '400 16px ' + FAM;
+      var weeklyLines = wrap(ctx, 'WEEKLY  ' + r.weekly, CW - 150);
+      var weeklyH = 26 + weeklyLines.length * 22;
+      var base = CARD_TOP + 34 + hMax + 22 + weeklyH;
+      var avail = warnTop - 12 - base;
+      var nSteps = r.am.length + r.pm.length;
+      var extra = avail > 0 ? Math.min(26, avail / nSteps) : 0;
+      out = { sz: sz, cols: cols, hMax: hMax, warnTop: warnTop, warnH: warnH,
+              warnN: warnN, weeklyLines: weeklyLines, weeklyH: weeklyH, extraGap: extra,
+              colEnd: CARD_TOP + 34 + hMax + extra * (nSteps - 2),
+              overflow: base - (extra > 0 ? 0 : 0) > warnTop - 6 };
+      if (!out.overflow) break;
+    }
+    return out;
+  }
+
+  function drawCard(r) {
+    var c = $('card'), ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, CW, CH);
+    ctx.fillStyle = CREAM; ctx.fillRect(0, 0, CW, CH);
+
+    /* header band + decoration, then re-clip the band edge with cream */
+    ctx.fillStyle = SAGE; ctx.fillRect(0, 0, CW, 268);
+    ctx.fillStyle = BLUSH;
+    ctx.beginPath(); ctx.arc(1002, 22, 132, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(31,59,50,.55)';
+    ctx.beginPath(); ctx.arc(1082, 196, 118, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = CREAM; ctx.fillRect(0, 268, CW, CH - 268);
+
+    ctx.fillStyle = 'rgba(243,213,196,.95)';
+    ctx.font = '700 17px ' + FAM;
+    ctx.fillText('MY K-BEAUTY ROUTINE', 62, 62);
+    ctx.fillStyle = '#fbf7f0';
+    var title = r.skinLabel + ' skin';
+    var tpx = 52;
+    ctx.font = '800 ' + tpx + 'px ' + FAM;
+    while (ctx.measureText(title).width > 560 && tpx > 30) { tpx -= 2; ctx.font = '800 ' + tpx + 'px ' + FAM; }
+    ctx.fillText(title, 62, 132);
+
+    /* pills */
+    var pills = [r.concernLabel, r.budgetLabel + ' budget'];
+    var px2 = 62;
+    ctx.font = '700 18px ' + FAM;
+    for (var pi = 0; pi < pills.length; pi++) {
+      var w = ctx.measureText(pills[pi]).width + 30;
+      ctx.fillStyle = pi === 0 ? '#f6d9c4' : 'rgba(255,255,255,.9)';
+      roundRect(ctx, px2, 158, w, 38, 19); ctx.fill();
+      ctx.fillStyle = SAGE;
+      ctx.fillText(pills[pi], px2 + 15, 184);
+      px2 += w + 9;
+    }
+    /* the concern headline, one line in the band */
+    ctx.fillStyle = 'rgba(232,239,230,.9)';
+    ctx.font = '400 18px ' + FAM;
+    var head = r.concernHeadline;
+    while (ctx.measureText(head).width > CW - 124 && head.length > 20) head = head.slice(0, -2);
+    if (head !== r.concernHeadline) head = head.replace(/[,;:]?\s*\S*$/, '') + '…';
+    ctx.fillText(head, 62, 236);
+
+    var m = measureCard(ctx, r);
+    var sz = m.sz;
+
+    function column(steps, x, col, label) {
+      var y = CARD_TOP;
+      ctx.fillStyle = SAGE; ctx.font = '800 16px ' + FAM;
+      ctx.fillText(label, x, y);
+      ctx.fillStyle = LINE; ctx.fillRect(x + 100, y - 6, CARD_COLW - 100, 1.6);
+      y += 33;
+      for (var i = 0; i < steps.length; i++) {
+        var st = steps[i];
+        ctx.fillStyle = SAGE_L;
+        ctx.beginPath(); ctx.arc(x + 14, y - 6, 13.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = SAGE; ctx.font = '700 15px ' + FAM;
+        ctx.textAlign = 'center'; ctx.fillText(String(st.step), x + 14, y - 1); ctx.textAlign = 'left';
+        ctx.fillStyle = INK; ctx.font = '700 ' + sz.name + 'px ' + FAM;
+        ctx.fillText(st.name.toUpperCase(), x + 38, y);
+        y += 27;
+        ctx.fillStyle = INK2; ctx.font = '400 ' + sz.p + 'px ' + FAM;
+        var pl = col.prods[i];
+        for (var j = 0; j < pl.length; j++) { ctx.fillText(pl[j], x + 38, y + sz.plh * 0.42); y += sz.plh; }
+        y += 5;
+        ctx.fillStyle = MUTED; ctx.font = '400 ' + sz.tip + 'px ' + FAM;
+        var tl = col.tips[i];
+        for (var k = 0; k < tl.length; k++) { ctx.fillText(tl[k], x + 38, y + sz.tlh * 0.42); y += sz.tlh; }
+        y += 10 + m.extraGap;
+      }
+      return y;
+    }
+
+    var amEnd = column(r.am, 62, m.cols[0], 'MORNING');
+    var pmEnd = column(r.pm, 578, m.cols[1], 'EVENING');
+
+    /* weekly note, pinned under the taller column */
+    var wTop = Math.max(amEnd, pmEnd) - m.extraGap + 10;
+    ctx.fillStyle = '#eef4ef';
+    roundRect(ctx, 46, wTop, CW - 92, m.weeklyH, 14); ctx.fill();
+    ctx.fillStyle = SAGE; ctx.font = '400 16px ' + FAM;
+    for (var wl = 0; wl < m.weeklyLines.length; wl++) {
+      ctx.fillText(m.weeklyLines[wl], 68, wTop + 26 + wl * 22);
+    }
+
+    /* warning strip */
+    ctx.fillStyle = '#fbeee8';
+    roundRect(ctx, 46, m.warnTop, CW - 92, m.warnH, 18); ctx.fill();
+    ctx.fillStyle = ROSE; ctx.font = '800 14px ' + FAM;
+    ctx.fillText('DO NOT LAYER', 70, m.warnTop + 32);
+    var wy = m.warnTop + 58;
+    for (var wi = 0; wi < m.warnN; wi++) {
+      var w2 = r.warnings[wi];
+      var label = w2.pair + (w2.level === 'myth' ? ' — actually fine' : '');
+      ctx.fillStyle = w2.level === 'myth' ? '#1f6b4d' : INK2;
+      ctx.font = '400 18px ' + FAM;
+      ctx.fillText('· ' + label, 70, wy);
+      wy += 27;
+    }
+
+    /* footer */
+    ctx.fillStyle = SAGE; ctx.fillRect(0, CH - 92, CW, 92);
+    ctx.fillStyle = '#e8efe6'; ctx.font = '600 19px ' + FAM;
+    ctx.fillText('whitemission90-ui.github.io/Moneycalc/kbeauty-routine.html', 46, CH - 46);
+    ctx.fillStyle = 'rgba(246,217,201,.85)'; ctx.font = '400 16px ' + FAM;
+    ctx.fillText('Free routine builder · guide: K-Beauty & Olive Young Survival Guide', 46, CH - 22);
+    return m;
+  }
+
+  window.__drawCard = drawCard;
+  window.__cardMetrics = function (r) {
+    var c = $('card'), ctx = c.getContext('2d');
+    return measureCard(ctx, r);
+  };
+
+  /* ---------------- download / copy ---------------- */
+  function dl() {
+    var c = $('card');
+    function save(url) {
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'kbeauty-routine-' + state.skin + '-' + state.concern + '.png';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      toast('Routine card saved');
+    }
+    if (c.toBlob) c.toBlob(function (b) { save(URL.createObjectURL(b)); }, 'image/png');
+    else save(c.toDataURL('image/png'));
+  }
+
+  function toast(msg) {
+    var t = $('toast');
+    t.textContent = msg; t.classList.add('on');
+    setTimeout(function () { t.classList.remove('on'); }, 1800);
+  }
+
+  function copy() {
+    var txt = KB.textSummary(last);
+    function done() { toast('Copied — paste it anywhere'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, fallback);
+    } else fallback();
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { toast('Select the text and copy'); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  $('dlBtn').addEventListener('click', dl);
+  $('copyBtn').addEventListener('click', copy);
+
+  render();
+})();
+</script>
+</body>
+</html>
