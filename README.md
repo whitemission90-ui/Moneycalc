@@ -18,10 +18,22 @@
 | `guide-us-stock.html` | 가이드 3 — 미국주식 양도소득세 22%·배당소득세 15%(250만 원 공제·손익통산·결제일 기준) + 계산기 CTA·쿠팡 파트너스 배너 |
 | `kbeauty-routine.html` | K-뷰티 루틴 빌더(영어) — 피부 타입·고민·예산 → AM/PM 4~5단계 루틴, 성분 충돌 경고, 1080×1350 PNG 루틴 카드 |
 | `kbeauty-og.png` | 위 페이지 공유 미리보기 1200×630 |
+| `rent-convert.html` | 전월세 전환율 계산기(법정 상한 5.25%·실질 전환율·보증금 조정·전세대출·총비용) |
 | `privacy.html` | 개인정보처리방침(계산값 미전송, 광고·제휴 쿠키 안내) |
 | `og-image.png` | 공유 미리보기 이미지 1200×630 |
 | `sitemap.xml` | 검색엔진 색인용 사이트맵 |
 | `robots.txt` | 크롤러 허용 규칙 + 사이트맵 위치 |
+
+## 테스트
+
+`rent-convert.html`의 계산 코어(`RentCore`)와 화면 출력을 검사하는 테스트가 `tests/`에 있습니다.
+외부 패키지 없이 QuickJS로 돌아갑니다(Node가 있으면 `node -e`로도 같은 테스트 파일을 사용할 수 있습니다).
+
+```sh
+pip install quickjs          # 최초 1회
+python3 tests/run-tests.py   # 계산 코어 단위 테스트 (20개)
+python3 tests/render-check.py  # 화면 렌더링 스모크 테스트 (24개) — 음수 보증금·전세보증금 상한·두 기준 표기
+```
 
 ## 배포
 
