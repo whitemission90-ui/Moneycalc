@@ -356,9 +356,9 @@
             <div class="party">
               <h4><span>공급자</span> 내 정보</h4>
               <div class="field"><label for="sName">상호 / 이름</label><input type="text" id="sName" data-bind="supplier.name" placeholder="플로픽셀" autocomplete="organization"></div>
-              <div class="field"><label for="sCeo">대표자</label><input type="text" id="sCeo" data-bind="supplier.ceo" placeholder="윤은성"></div>
+              <div class="field"><label for="sCeo">대표자</label><input type="text" id="sCeo" data-bind="supplier.ceo" placeholder="홍길동"></div>
               <div class="field"><label for="sBiz">사업자등록번호</label><input type="text" id="sBiz" data-bind="supplier.biz" placeholder="120-81-47521" inputmode="numeric"></div>
-              <div class="field"><label for="sAddr">주소</label><input type="text" id="sAddr" data-bind="supplier.addr" placeholder="인천 남동구 만수동"></div>
+              <div class="field"><label for="sAddr">주소</label><input type="text" id="sAddr" data-bind="supplier.addr" placeholder="서울 중구 세종대로"></div>
               <div class="field" style="margin-bottom:0"><label for="sTel">연락처 / 이메일</label><input type="text" id="sTel" data-bind="supplier.tel" placeholder="010-0000-0000 · hello@example.com"></div>
             </div>
             <div class="party">
@@ -780,14 +780,14 @@ if (typeof module !== "undefined" && module.exports) module.exports = QuoteCore;
       date: today,
       valid: C.addDays(today, 30),
       no: C.docNo("quote", today, 1),
-      supplier: { name: "플로픽셀", ceo: "윤은성", biz: "120-81-47521", addr: "인천광역시 남동구 만수동", tel: "010-0000-0000" },
+      supplier: { name: "플로픽셀", ceo: "홍길동", biz: "120-81-47521", addr: "서울특별시 중구 세종대로 110", tel: "010-0000-0000" },
       buyer: { name: "한빛커머스", ceo: "김서연 팀장", biz: "123-45-67891", addr: "서울특별시 마포구 월드컵북로", tel: "02-000-0000" },
       items: [
         { name: "브랜드 로고 디자인", qty: 1, price: 350000 },
         { name: "명함 디자인 (양면)", qty: 2, price: 80000 }
       ],
       vatMode: "exclusive",
-      note: "결제 조건: 착수금 50%, 납품 후 잔금 50%\n입금 계좌: 농협 000-0000-0000-00 (예금주 윤은성)"
+      note: "결제 조건: 착수금 50%, 납품 후 잔금 50%\n입금 계좌: 농협 000-0000-0000-00 (예금주 홍길동)"
     };
   }
   function emptyState() {
