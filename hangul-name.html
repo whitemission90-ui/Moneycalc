@@ -1002,6 +1002,11 @@
     }
     return min;
   }
+  function spacedWidth(text, spacing) {
+    var chars = String(text).split(''), w = 0;
+    for (var i = 0; i < chars.length; i++) w += ctx.measureText(chars[i]).width + spacing;
+    return w - spacing;
+  }
   function seedRand(seed) {
     var s = 0;
     for (var i = 0; i < seed.length; i++) s = (s * 31 + seed.charCodeAt(i)) % 100000;
@@ -1171,7 +1176,7 @@
 
     /* name */
     var hangul = d && d.hangul ? d.hangul : '한글';
-    var size = fitFont(hangul, W - 150, 300, 96, '900');
+    var size = fitFont(hangul, W - 156, 300, 72, '900');
     ctx.save();
     if (state.theme === 'neon') {
       ctx.shadowColor = 'rgba(255,62,165,.85)'; ctx.shadowBlur = 44;
@@ -1190,11 +1195,22 @@
     ctx.fillText(hangul, W / 2, 690);
     ctx.restore();
 
-    /* romanization */
+    /* romanization — shrink to fit instead of overflowing */
     var roman = d && d.romanHyphen ? d.romanHyphen.replace(/-/g, ' · ') : 'han · geul';
+    var romanText = roman.toUpperCase();
+    var rSize = 40, rSpace = 3;
+    ctx.font = '800 ' + rSize + 'px ' + LATIN;
+    while (rSize > 22 && spacedWidth(romanText, rSpace) > W - 120) {
+      rSize -= 2;
+      ctx.font = '800 ' + rSize + 'px ' + LATIN;
+    }
+    if (spacedWidth(romanText, rSpace) > W - 120) {
+      rSpace = 1;
+      romanText = romanText.replace(/ · /g, '·');
+    }
     ctx.fillStyle = t.accent;
-    ctx.font = '800 40px ' + LATIN;
-    spaced(roman.toUpperCase(), W / 2, 790, 3, 'center');
+    ctx.font = '800 ' + rSize + 'px ' + LATIN;
+    spaced(romanText, W / 2, 790, rSpace, 'center');
 
     /* divider */
     var grad = ctx.createLinearGradient(W / 2 - 220, 0, W / 2 + 220, 0);
@@ -1202,8 +1218,10 @@
     ctx.strokeStyle = grad; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(W / 2 - 220, 856); ctx.lineTo(W / 2 + 220, 856); ctx.stroke();
 
-    /* syllable chips */
-    var syl = (d && d.syllables ? d.syllables : []).slice(0, 4);
+    /* syllable chips (first four, then a +N chip) */
+    var all = (d && d.syllables ? d.syllables : []);
+    var syl = all.slice(0, 4).map(function (s) { return { char: s.char, roman: s.roman }; });
+    if (all.length > 4) syl.push({ char: '+' + (all.length - 4), roman: 'MORE' });
     if (syl.length) {
       ctx.font = '900 54px ' + FONT;
       var chipW = syl.map(function (s) { return Math.max(150, ctx.measureText(s.char).width + 96); });
@@ -1235,11 +1253,16 @@
       });
     }
 
-    /* meaning line */
-    var meaningLine = (d && d.syllables ? d.syllables.slice(0, 4).map(function (s) { return s.meaning.short; }).join('  ·  ') : '');
+    /* meaning line — shrink if it would run past the card edge */
+    var meaningLine = (all ? all.slice(0, 4).map(function (s) { return s.meaning.short; }).join('  ·  ') : '');
     if (meaningLine) {
+      var mSize = 26;
+      ctx.font = '600 ' + mSize + 'px ' + FONT;
+      while (mSize > 18 && ctx.measureText(meaningLine).width > W - 150) {
+        mSize -= 1;
+        ctx.font = '600 ' + mSize + 'px ' + FONT;
+      }
       ctx.fillStyle = t.ink2;
-      ctx.font = '600 26px ' + FONT;
       ctx.textAlign = 'center';
       ctx.fillText(meaningLine, W / 2, 1104);
     }
@@ -1252,14 +1275,14 @@
     ctx.font = '800 22px ' + LATIN;
     spaced('#MYNAMEINKOREAN', W / 2, 1290, 5, 'center');
 
-    /* seal */
+    /* seal — top-left corner, like a stamp on a painting */
     if (state.theme === 'hanok' || state.theme === 'minhwa') {
       ctx.fillStyle = '#b8432f';
-      rr(86, 1146, 88, 88, 14); ctx.fill();
+      rr(86, 1120, 84, 84, 14); ctx.fill();
       ctx.fillStyle = '#fff5f0';
-      ctx.font = '900 50px ' + FONT;
+      ctx.font = '900 48px ' + FONT;
       ctx.textAlign = 'center';
-      ctx.fillText('한', 130, 1208);
+      ctx.fillText('한', 128, 1178);
     }
   }
 
