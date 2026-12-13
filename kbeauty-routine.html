@@ -1311,7 +1311,7 @@ footer a:hover{color:var(--sage2);border-color:var(--sage2)}
     var px2 = 62;
     ctx.font = '700 18px ' + FAM;
     for (var pi = 0; pi < pills.length; pi++) {
-      var w = ctx.measureText(pills[pi]).width + 30;
+      var w = ctx.measureText(pills[pi]).width + 40;
       ctx.fillStyle = pi === 0 ? '#f6d9c4' : 'rgba(255,255,255,.9)';
       roundRect(ctx, px2, 158, w, 38, 19); ctx.fill();
       ctx.fillStyle = SAGE;
