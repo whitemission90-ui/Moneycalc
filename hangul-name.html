@@ -1051,6 +1051,13 @@
       bx += bw + 14;
     }
     ctx.fillStyle = '#080a18'; ctx.fillRect(0, H - 70, W, 70);
+
+    /* footer scrim — the wordmark sits on a clean dark band, not on skyline windows */
+    var scrim = ctx.createLinearGradient(0, 1150, 0, 1290);
+    scrim.addColorStop(0, 'rgba(8,10,24,0)');
+    scrim.addColorStop(0.5, 'rgba(8,10,24,.88)');
+    scrim.addColorStop(1, 'rgba(8,10,24,.98)');
+    ctx.fillStyle = scrim; ctx.fillRect(0, 1150, W, H - 1150);
   }
   function bgHanok() {
     ctx.fillStyle = '#f9f2e4'; ctx.fillRect(0, 0, W, H);
@@ -1166,13 +1173,16 @@
 
     ctx.textBaseline = 'alphabetic';
 
-    /* top label */
+    /* top label — hanok's roof band crosses the top margin (y 125~266),
+       so the label block moves under the eave instead of sitting on the roof */
+    var labelY = state.theme === 'hanok' ? 344 : 120;
+    var labelSubInk = state.theme === 'hanok' ? t.ink2 : t.faint;
     ctx.fillStyle = t.accent;
     ctx.font = '800 26px ' + LATIN;
-    spaced('KOREAN NAME CARD', W / 2, 120, 9, 'center');
-    ctx.fillStyle = t.faint;
+    spaced('KOREAN NAME CARD', W / 2, labelY, 9, 'center');
+    ctx.fillStyle = labelSubInk;
     ctx.font = '700 22px ' + FONT;
-    spaced(t.kr + ' · ' + t.label.toUpperCase(), W / 2, 160, 4, 'center');
+    spaced(t.kr + ' · ' + t.label.toUpperCase(), W / 2, labelY + 40, 4, 'center');
 
     /* name */
     var hangul = d && d.hangul ? d.hangul : '한글';
@@ -1267,8 +1277,10 @@
       ctx.fillText(meaningLine, W / 2, 1104);
     }
 
-    /* footer */
-    ctx.fillStyle = t.faint;
+    /* footer — brighter ink where the background is dark or patterned */
+    var footerInk = state.theme === 'hanok' ? t.ink2
+      : state.theme === 'neon' ? 'rgba(255,255,255,.55)' : t.faint;
+    ctx.fillStyle = footerInk;
     ctx.font = '700 21px ' + LATIN;
     spaced('HANGUL-NAME.MONEYCALC  ·  FREE NAME CARD MAKER', W / 2, 1250, 3, 'center');
     ctx.fillStyle = t.accent;

@@ -27,12 +27,14 @@
 ## 테스트
 
 `rent-convert.html`의 계산 코어(`RentCore`)와 화면 출력을 검사하는 테스트가 `tests/`에 있습니다.
+`hangul-name.html`의 카드 캔버스 그리기와 `year-end-tax.html`의 결과 표기 검사도 함께 있습니다.
 외부 패키지 없이 QuickJS로 돌아갑니다(Node가 있으면 `node -e`로도 같은 테스트 파일을 사용할 수 있습니다).
 
 ```sh
 pip install quickjs          # 최초 1회
 python3 tests/run-tests.py   # 계산 코어 단위 테스트 (20개)
 python3 tests/render-check.py  # 화면 렌더링 스모크 테스트 (25개) — 음수 보증금·전세보증금 상한·두 기준 표기
+python3 tests/page-check.py    # 이름 카드·연말정산 표기 검사 (30개) — 한옥 테마 라벨 위치·네온 푸터 겹침·공제 한도 표기
 ```
 
 ## 배포
